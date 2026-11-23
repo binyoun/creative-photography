@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Creative Photography (VART3670), RMIT Vietnam: plan your assignment shoots on a Root Map around your rễ-root idea.">
+<link rel="icon" type="image/png" href="favicon.png">
+<title>Creative Photography Root Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap">
+<script>try { if (localStorage.getItem("cp-guide-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
+<style>
+/* Same green-black as the hub and the Assignment Guide; each technique week keeps its guide colour. */
+:root {
+  --paper: #0a0f0c; --sheet: #0f1813; --node: #111c16; --ink: #e8efe9; --muted: #a3afa6; --rule: #22312a; --line: #3f5547;
+  --accent: #5aad72; --accent-ink: #7dd99b; --accent-soft: rgba(90,173,114,.14);
+  --due: #ff8a76; --due-soft: rgba(255,122,102,.10);
+  --w1: #ee8fb3; --w2: #c7ced3; --w3: #62b8ee; --w4: #f0b04a; --w5: #b79cf5; --w6: #5fd3b5;
+  --dot: rgba(125,217,155,.13);
+  --root-a: #1f5a36; --root-b: #0c2215; --root-ink: #eef6f0; --root-sub: #8fdca6; --root-edge: #2f7a46;
+  --field: rgba(255,255,255,.05); --field-line: #3a5044; --field-empty: rgba(125,217,155,.7); --field-empty-bg: rgba(90,173,114,.13);
+  --pen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237dd99b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z'/%3E%3Cpath d='m14.5 7.5 3 3'/%3E%3C/svg%3E");
+  --shadow: 0 16px 34px -20px rgba(0,0,0,.85);
+  --f-display: "Syne", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --paper: #f3f6f2; --sheet: #ffffff; --node: #ffffff; --ink: #14201a; --muted: #55625a; --rule: #d5ddd6; --line: #a9b9ae;
+  --accent: #2f8a4c; --accent-ink: #2f8a4c; --accent-soft: #e3f2e7; --due: #c0352a; --due-soft: #fbe5e1;
+  --w1: #b8436f; --w2: #5a6068; --w3: #1f7cb4; --w4: #b06d08; --w5: #6a45b8; --w6: #168a6e;
+  --dot: rgba(47,138,76,.17);
+  --root-a: #e6f4ea; --root-b: #cde5d5; --root-ink: #14201a; --root-sub: #2f7a46; --root-edge: #2f8a4c;
+  --field: #f3f7f4; --field-line: #c3d0c6; --field-empty: rgba(47,138,76,.65); --field-empty-bg: rgba(47,138,76,.07);
+  --pen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f8a4c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z'/%3E%3Cpath d='m14.5 7.5 3 3'/%3E%3C/svg%3E");
+  --shadow: 0 14px 30px -20px rgba(20,32,26,.45);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5; }
+button { font: inherit; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* top menu + footer: same on every page of the site */
+.topbar { position: sticky; top: 0; z-index: 20; background: rgba(10, 15, 12, .94); backdrop-filter: blur(10px); border-bottom: 1px solid #1f2b24; }
+.topbar-inner { max-width: 1080px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 18px; }
+.topbar .logo { font-family: "Syne", "Helvetica Neue", Arial, sans-serif; font-weight: 800; font-size: 1.15rem; text-decoration: none; color: #e8efe9; white-space: nowrap; }
+.topbar .logo span { color: #5aad72; }
+.topbar nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.topbar nav a { text-decoration: none; font-weight: 600; font-size: .92rem; color: #b9c4bc; padding: 6px 11px; border-radius: 999px; white-space: nowrap; }
+.topbar nav a:hover, .topbar nav a[aria-current] { background: #13201a; color: #fff; }
+@media (max-width: 640px) { .topbar .logo { display: none; } .topbar nav { margin-left: 0; } }
+.mode { flex: none; display: inline-flex; padding: 3px; gap: 2px; border: 1px solid #2a3a31; border-radius: 999px; background: #0f1813; }
+.mode button { font-size: .82rem; font-weight: 600; color: #b9c4bc; background: none; border: 0; border-radius: 999px; padding: 4px 11px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.mode button:hover { color: #fff; }
+.mode button[aria-pressed="true"] { background: #5aad72; color: #0a0f0c; }
+.mode svg { width: 14px; height: 14px; }
+@media (max-width: 640px) { .mode button span { display: none; } .mode button { padding: 5px 8px; } }
+.site-foot { background: #0a0f0c; color: #8b958e; text-align: center; padding: 2.75rem 16px 3.25rem; font-size: .9rem; line-height: 1.8; border-top: 1px solid #1f2b24; }
+.site-foot .school { color: #9aa39c; letter-spacing: 2px; text-transform: uppercase; font-size: .8rem; }
+.site-foot .university { color: #e8efe9; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+.site-foot .copyright { margin-top: .9rem; font-size: .88rem; }
+.site-foot .disclaimer { max-width: 40rem; margin: 10px auto 0; font-size: .82rem; line-height: 1.5; color: #7f8a82; }
+.site-foot a { color: #7dd99b; text-decoration: none; }
+
+/* page: a short header, then the map fills the rest of the screen */
+.shell { display: flex; flex-direction: column; height: calc(100vh - var(--tb, 53px)); height: calc(100dvh - var(--tb, 53px)); min-height: 540px; }
+.mhead { flex: none; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 28px; padding: 14px max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left)); border-bottom: 1px solid var(--rule); background: radial-gradient(60% 170% at 92% 0%, rgba(90,173,114,.17), transparent 60%), var(--paper); }
+:root[data-theme="light"] .mhead { background: radial-gradient(60% 170% at 92% 0%, rgba(47,138,76,.13), transparent 60%), var(--paper); }
+.eyebrow { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); }
+.mhead h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(28px, 4vw, 40px); line-height: 1; margin: 4px 0 6px; letter-spacing: -.02em; }
+.mhead h1 span { color: var(--accent); }
+.mhead .lede { margin: 0; color: var(--muted); font-size: 15px; max-width: 72ch; }
+.mh-a { display: grid; gap: 4px; justify-items: end; }
+.acts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.btn { font-size: 13.5px; font-weight: 600; border-radius: 999px; padding: 6px 14px; cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: var(--paper); white-space: nowrap; }
+.btn:hover { filter: brightness(1.07); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
+.btn.ghost:hover { border-color: var(--accent); color: var(--accent-ink); filter: none; }
+.status { margin: 0; min-height: 1.3em; font-size: 13px; color: var(--muted); text-align: right; }
+.status .msg { color: var(--ink); }
+.status .msg.warn { color: var(--due); font-weight: 600; }
+.status .saved::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin: 0 6px 1px 10px; }
+.status .saved.no::before { background: var(--due); }
+@media (max-width: 900px) { .mh-a { justify-items: start; } .acts { justify-content: flex-start; } .status { text-align: left; } .status .saved::before { margin-left: 0; } }
+@media (max-width: 600px) { .mhead .lede, .wide-only { display: none; } .btn { font-size: 12.5px; padding: 5px 11px; } }
+
+.app { flex: 1; min-height: 0; display: grid; grid-template-columns: 290px minmax(0, 1fr); }
+
+/* side: the technique board and the other pieces */
+.side { min-height: 0; overflow-y: auto; background: var(--sheet); border-right: 1px solid var(--rule); padding: 14px 14px 18px; display: grid; gap: 9px; align-content: start; scrollbar-width: thin; }
+.side-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.side h2 { margin: 0; font-family: var(--f-display); font-size: 17px; font-weight: 800; }
+.side h2.more { margin-top: 8px; }
+.side-x { display: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
+.side-tip, .side-foot { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.4; }
+.side-foot { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.wk { --wc: var(--w1); border: 1px solid var(--rule); border-left: 4px solid var(--wc); border-radius: 10px; padding: 7px 9px 9px; display: grid; gap: 6px; background: var(--paper); transition: box-shadow .15s, border-color .15s; }
+.wk.on { border-color: var(--wc); box-shadow: inset 0 0 0 1px var(--wc); }
+.wk-h { display: flex; align-items: baseline; gap: 7px; font-size: 12.5px; line-height: 1.25; }
+.wk-h .cn { flex: none; font-family: var(--f-mono); font-size: 10.5px; font-weight: 700; color: var(--paper); background: var(--wc); border-radius: 999px; padding: 1px 8px; }
+.wk-h .nm { color: var(--muted); }
+.wk-h .used { margin-left: auto; flex: none; font-family: var(--f-mono); font-size: 10.5px; font-weight: 700; color: var(--wc); white-space: nowrap; }
+.wk .ai { font-size: 12px; color: var(--muted); border-top: 1px dashed var(--rule); padding-top: 5px; line-height: 1.35; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { --wc: var(--accent); display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; line-height: 1.2; text-align: left; color: var(--ink); background: var(--node); border: 1.5px solid var(--wc); border-radius: 999px; padding: 4px 10px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.chip:hover { background: color-mix(in srgb, var(--wc) 16%, var(--node)); }
+.chip svg { width: 15px; height: 15px; flex: none; color: var(--kc, var(--muted)); }
+.kinds .chip { --wc: var(--line); }
+body.chipdrag, body.chipdrag * { cursor: grabbing !important; }
+.dragghost { position: fixed; z-index: 80; pointer-events: none; transform: translate(-50%, -50%) rotate(-3deg); box-shadow: 0 12px 28px -10px rgba(0,0,0,.7); opacity: .95; }
+
+/* the map */
+.stage { position: relative; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; background-color: var(--paper); background-image: radial-gradient(circle, var(--dot) 1.3px, transparent 1.8px); background-size: var(--gs, 26px) var(--gs, 26px); }
+.stage.panning { cursor: grabbing; }
+.stage.linking, .stage.connect, .stage.connect .node { cursor: crosshair; }
+.world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+svg.links { position: absolute; left: -6000px; top: -6000px; width: 12000px; height: 12000px; overflow: visible; pointer-events: none; }
+svg.links path { fill: none; stroke-linecap: round; }
+svg.links .hit { stroke: transparent; stroke-width: 16px; pointer-events: stroke; cursor: pointer; }
+svg.links .ln.sel { stroke-dasharray: 8 6; }
+svg.links .tmp { stroke: var(--accent); stroke-width: 2.5px; stroke-dasharray: 6 6; }
+
+.node { position: absolute; left: 0; top: 0; touch-action: none; cursor: grab; outline: none; transition: box-shadow .12s; }
+.node.dragging { cursor: grabbing; z-index: 6; }
+.node.sel { z-index: 5; box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent), var(--shadow); }
+.node:focus-visible { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent), var(--shadow); }
+.node.drop { box-shadow: 0 0 0 2px var(--paper), 0 0 0 5px var(--accent-ink), var(--shadow); }
+/* typing boxes: always visible, dashed until something is written */
+.node textarea { display: block; width: 100%; margin: 0; padding: 5px 8px; border: 1.5px solid var(--field-line); border-radius: 8px; background: var(--field); color: inherit; font: inherit; line-height: 1.35; resize: none; overflow: hidden; cursor: text; user-select: text; -webkit-user-select: text; transition: border-color .12s, background-color .12s, box-shadow .12s; }
+.node textarea:placeholder-shown { border-style: dashed; border-width: 2px; border-color: var(--field-empty); background: var(--pen) right 6px top 6px / 14px 14px no-repeat, var(--field-empty-bg); padding-right: 24px; }
+.node textarea:hover { border-color: var(--accent); }
+.node textarea:focus { outline: none; border-style: solid; border-color: var(--accent); background: var(--paper); box-shadow: 0 0 0 3px var(--accent-soft); }
+.node textarea::placeholder { color: var(--muted); opacity: 1; }
+label.lbl, label.ck { cursor: text; }
+@media (pointer: coarse) { .node textarea { font-size: 16px !important; } }
+.lbl { display: block; font-family: var(--f-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+
+.n-root { width: 330px; padding: 16px 20px; border-radius: 30px; text-align: center; color: var(--root-ink); background: radial-gradient(120% 130% at 50% 0%, var(--root-a), var(--root-b) 75%); border: 1.5px solid var(--root-edge); box-shadow: 0 0 0 9px var(--accent-soft), var(--shadow); }
+.n-root.sel { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent), 0 0 0 12px var(--accent-soft), var(--shadow); }
+.n-root .rt { font-family: var(--f-display); font-weight: 800; font-size: 48px; line-height: 1.05; letter-spacing: -.02em; }
+.n-root .rt span { color: var(--root-sub); }
+.n-root .lbl { color: var(--root-sub); margin: 6px 0 4px; }
+.n-root textarea { text-align: center; font-size: 15px; background: rgba(0,0,0,.18); border-color: rgba(143,220,166,.35); }
+.n-root textarea:placeholder-shown { background: var(--pen) right 6px top 6px / 14px 14px no-repeat, rgba(143,220,166,.1); border-color: rgba(143,220,166,.7); padding-left: 24px; }
+.n-root textarea:focus { background: rgba(0,0,0,.3); }
+:root[data-theme="light"] .n-root textarea { background: rgba(255,255,255,.55); border-color: rgba(47,138,76,.35); }
+:root[data-theme="light"] .n-root textarea:placeholder-shown { background: var(--pen) right 6px top 6px / 14px 14px no-repeat, rgba(255,255,255,.75); border-color: rgba(47,138,76,.65); }
+:root[data-theme="light"] .n-root textarea:focus { background: #fff; }
+
+.n-j { --jc: var(--line); width: 284px; padding: 10px 14px 12px; border-radius: 16px; background: var(--node); border: 1px solid var(--rule); border-top: 5px solid var(--jc); box-shadow: var(--shadow); display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.n-j .hd { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.n-j .jn { flex: none; font-family: var(--f-display); font-weight: 800; font-size: 20px; line-height: 1.1; white-space: nowrap; }
+.n-j .wkb { margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-family: var(--f-mono); font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--jc); color: var(--paper); white-space: nowrap; border: 1px solid transparent; }
+.n-j .wkb.none { background: transparent; color: var(--muted); border: 1px dashed var(--line); font-weight: 400; }
+.n-j .wkb.clash { background: var(--due-soft); color: var(--due); border-color: var(--due); }
+.n-j .lbl + textarea { margin-bottom: 7px; }
+.n-j textarea.subj { font-weight: 700; font-size: 15.5px; }
+.n-j textarea.why { font-size: 14px; }
+.n-j .ft { display: flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+.n-j .ft i { width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid var(--jc); }
+.n-j .ft i.on { background: var(--jc); }
+.n-j .ft .pn { margin-left: 4px; white-space: nowrap; }
+.n-j .ft button { margin-left: auto; font-size: 12.5px; font-weight: 700; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; padding: 2px 10px; cursor: pointer; white-space: nowrap; }
+.n-j .ft button:hover { border-color: var(--accent); }
+
+.n-t { --wc: var(--w1); display: flex; align-items: center; gap: 8px; width: max-content; max-width: 240px; padding: 6px 13px 6px 6px; border-radius: 999px; border: 2px solid var(--wc); background: var(--node); background: color-mix(in srgb, var(--wc) 15%, var(--node)); font-weight: 700; font-size: 14px; line-height: 1.2; box-shadow: var(--shadow); }
+.n-t .wb { flex: none; font-family: var(--f-mono); font-size: 10.5px; font-weight: 700; background: var(--wc); color: var(--paper); border-radius: 999px; padding: 2px 7px; }
+.n-t.orphan, .n-photo.orphan { border-style: dashed; }
+
+.n-c { --kc: var(--muted); width: 224px; padding: 7px 10px 9px; border-radius: 12px; background: var(--node); border: 1px solid var(--rule); box-shadow: var(--shadow); display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.n-c .ck { display: flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--kc); }
+.n-c .ck svg { width: 14px; height: 14px; flex: none; }
+.n-c textarea { font-size: 14px; }
+.n-photo { --jc: var(--line); --kc: var(--jc); border-left: 4px solid var(--jc); }
+.n-idea { --kc: var(--accent-ink); } .n-place { --kc: var(--w3); } .n-props { --kc: var(--w4); } .n-people { --kc: var(--w1); } .n-artist { --kc: var(--w5); }
+.k-photo { --kc: var(--accent-ink); } .k-idea { --kc: var(--accent-ink); } .k-place { --kc: var(--w3); } .k-props { --kc: var(--w4); } .k-people { --kc: var(--w1); } .k-artist { --kc: var(--w5); }
+
+.port { position: absolute; right: -12px; top: 50%; width: 24px; height: 24px; margin-top: -12px; padding: 0; border-radius: 50%; border: 2px solid var(--paper); background: var(--accent); color: var(--paper); display: grid; place-items: center; cursor: crosshair; opacity: 0; transition: opacity .15s; }
+.port svg { width: 12px; height: 12px; }
+.node:hover > .port, .node.sel > .port { opacity: 1; }
+.stage.connect .port, .node.dragging > .port { opacity: 0; }
+
+/* floating controls on the map */
+.ui { position: absolute; z-index: 10; }
+.tb { display: flex; gap: 2px; padding: 4px; border-radius: 12px; background: var(--sheet); border: 1px solid var(--rule); box-shadow: 0 10px 24px -12px rgba(0,0,0,.7); }
+.tb button { font-size: 13px; font-weight: 600; color: var(--ink); background: transparent; border: 0; border-radius: 8px; padding: 5px 10px; cursor: pointer; white-space: nowrap; }
+.tb button:hover { background: var(--accent-soft); }
+.tb button.del { color: var(--due); }
+.lx { font-size: 12px; font-weight: 700; color: var(--due); background: var(--sheet); border: 1px solid var(--due); border-radius: 999px; padding: 3px 10px; cursor: pointer; transform: translate(-50%, -50%); white-space: nowrap; }
+.banner { left: 50%; top: 12px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; background: var(--accent); color: var(--paper); border-radius: 999px; padding: 6px 7px 6px 16px; font-size: 14px; font-weight: 600; box-shadow: 0 10px 24px -12px rgba(0,0,0,.7); max-width: calc(100% - 24px); }
+.banner span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.banner button { flex: none; background: var(--paper); color: var(--ink); border: 0; border-radius: 999px; padding: 3px 11px; cursor: pointer; font-size: 13px; font-weight: 600; }
+.check { right: 12px; top: 12px; width: min(310px, calc(100% - 24px)); max-height: calc(100% - 76px); overflow: auto; background: var(--sheet); border: 1px solid var(--rule); border-radius: 14px; box-shadow: 0 14px 30px -16px rgba(0,0,0,.7); scrollbar-width: thin; }
+.ck-h { width: 100%; display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: none; border: 0; color: var(--ink); cursor: pointer; text-align: left; }
+.ck-h b { font-family: var(--f-display); font-size: 14.5px; font-weight: 800; white-space: nowrap; }
+.ck-n { margin-left: auto; font-family: var(--f-mono); font-size: 11.5px; font-weight: 700; color: var(--paper); background: var(--muted); border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.ck-n.all { background: var(--accent); }
+.ck-h svg { width: 14px; height: 14px; flex: none; transition: transform .2s; }
+.check.closed .ck-h svg { transform: rotate(-90deg); }
+.check.closed .ck-b { display: none; }
+.ck-b { padding: 0 12px 12px; display: grid; gap: 9px; }
+.ck-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 13.5px; line-height: 1.35; }
+.ck-list li { display: grid; grid-template-columns: 18px 1fr; gap: 7px; align-items: start; }
+.ck-list li i { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--line); margin-top: 1px; display: grid; place-items: center; }
+.ck-list li.y i { background: var(--accent); border-color: var(--accent); }
+.ck-list li.y i::after { content: ""; width: 7px; height: 4px; border-left: 2px solid var(--paper); border-bottom: 2px solid var(--paper); transform: translateY(-1px) rotate(-45deg); }
+.ck-list li.y span { color: var(--muted); }
+.ck-notes { display: grid; gap: 6px; }
+.ck-notes p { margin: 0; font-size: 13px; line-height: 1.4; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--rule); background: var(--paper); }
+.ck-notes p.bad { border-color: var(--due); background: var(--due-soft); }
+.ck-notes p.ai { border-color: var(--w3); }
+.ck-notes p.ok { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.ck-notes p.tip { color: var(--muted); }
+.zoom { right: 12px; bottom: 12px; display: flex; align-items: stretch; gap: 2px; padding: 3px; border-radius: 12px; background: var(--sheet); border: 1px solid var(--rule); box-shadow: 0 10px 24px -14px rgba(0,0,0,.7); }
+.zoom button { min-width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; font-weight: 700; font-size: 15px; padding: 0 8px; display: grid; place-items: center; }
+.zoom button:hover { background: var(--accent-soft); }
+.zoom button:disabled { opacity: .3; cursor: default; background: transparent; }
+.zoom button svg { width: 16px; height: 16px; }
+.zoom .zl { font-family: var(--f-mono); font-size: 12px; font-weight: 400; min-width: 54px; }
+.zoom .fitb { font-size: 13px; font-weight: 600; }
+.zoom .sep { width: 1px; background: var(--rule); margin: 4px 3px; }
+.hint { left: 12px; bottom: 14px; margin: 0; font-size: 12.5px; color: var(--muted); pointer-events: none; max-width: calc(100% - 360px); background: var(--paper); background: color-mix(in srgb, var(--paper) 88%, transparent); border-radius: 999px; padding: 3px 11px; }
+.fab { left: 12px; bottom: 12px; display: none; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; color: var(--paper); background: var(--accent); border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; box-shadow: 0 10px 24px -10px rgba(0,0,0,.7); }
+.fab svg { width: 16px; height: 16px; }
+
+/* pop-up menu for "add to which journal?" */
+.menu { position: fixed; z-index: 70; width: 290px; max-width: calc(100vw - 24px); max-height: min(72vh, 520px); overflow: auto; background: var(--sheet); border: 1px solid var(--rule); border-radius: 14px; box-shadow: 0 18px 40px -16px rgba(0,0,0,.75); padding: 11px; display: grid; gap: 6px; }
+.menu .m-h { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; line-height: 1.25; }
+.menu .m-h .cn { flex: none; font-family: var(--f-mono); font-size: 10.5px; font-weight: 700; color: var(--paper); border-radius: 999px; padding: 1px 8px; }
+.menu .m-h svg { width: 17px; height: 17px; flex: none; color: var(--kc, var(--muted)); }
+.menu .m-d { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.4; }
+.menu .m-l { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+.menu .mi { display: grid; gap: 1px; text-align: left; width: 100%; background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 7px 10px; color: var(--ink); cursor: pointer; font-size: 14px; font-weight: 600; }
+.menu .mi.row { display: flex; align-items: center; gap: 8px; }
+.menu .mi.row svg { width: 16px; height: 16px; flex: none; color: var(--kc, var(--muted)); }
+.menu .mi small { font-weight: 400; font-size: 12px; color: var(--muted); line-height: 1.3; }
+.menu .mi.warn small { color: var(--due); }
+.menu .mi:hover, .menu .mi:focus-visible { border-color: var(--accent); outline: none; }
+
+@media (max-width: 860px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .side { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; max-height: 66vh; max-height: 66dvh; border-right: 0; border-top: 1px solid var(--rule); border-radius: 18px 18px 0 0; box-shadow: 0 -18px 40px -16px rgba(0,0,0,.6); transform: translateY(105%); visibility: hidden; transition: transform .25s, visibility .25s; padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+  .side.open { transform: none; visibility: visible; }
+  .side-x { display: grid; place-items: center; }
+  .fab { display: inline-flex; }
+  .hint { display: none; }
+  .zoom .zl { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><a class="logo" href="./">Creative <span>Photography</span></a><nav aria-label="Creative Photography"><a href="./">Hub</a><a href="roadmap.html">Semester plan</a><a href="assignments.html">Assignment guide</a><a href="rootmap.html" aria-current="page">Root Map</a><a href="https://rmit.instructure.com/courses/174747" target="_blank" rel="noopener">Canvas</a></nav><div class="mode" role="group" aria-label="Colour theme"><button type="button" data-m="dark" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Dark</span></button><button type="button" data-m="light" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Light</span></button></div></div></div>
+
+<div class="shell">
+<header class="mhead">
+  <div>
+    <div class="eyebrow">VART3670 · A1 Visual Journals<span class="wide-only"> · Plan your shoots</span></div>
+    <h1>Root <span>Map</span></h1>
+    <p class="lede">Your rễ-root idea sits in the centre. Drag a technique from the board onto each journal, a different week for each one, then plan the photos, places, props and references behind it. Type in the dashed boxes.</p>
+  </div>
+  <div class="mh-a">
+    <div class="acts">
+      <button type="button" class="btn" id="b-copy">Copy as text</button>
+      <button type="button" class="btn" id="b-png">Save as image</button>
+      <button type="button" class="btn ghost" id="b-save">Save file</button>
+      <button type="button" class="btn ghost" id="b-open">Open file</button>
+      <button type="button" class="btn ghost" id="b-example">Show an example</button>
+      <button type="button" class="btn ghost" id="b-clear">Start over</button>
+      <input type="file" id="f-open" accept=".json,application/json" hidden>
+    </div>
+    <p class="status"><span class="msg" id="msg" aria-live="polite"></span><span class="saved" id="saved"></span></p>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="side" id="side" aria-label="Technique board">
+    <div class="side-top"><h2>Technique board</h2><button type="button" class="side-x" id="side-x" aria-label="Close the technique board">&times;</button></div>
+    <p class="side-tip">Drag a technique onto a journal, or tap it to choose where it goes. Each journal needs a technique from a different week; you can combine techniques inside one journal.</p>
+    <div id="pal" class="pal"></div>
+    <h2 class="more">Plan the shoot</h2>
+    <p class="side-tip">Add these to a journal, a photo or a technique. Tap the + on any card to add or connect.</p>
+    <div class="chips kinds" id="kinds"></div>
+    <p class="side-foot">Your map is saved in this browser only. On a shared lab computer, press Save file before you leave and open it again at home.</p>
+  </aside>
+
+  <section class="stage" id="stage" aria-label="Root Map">
+    <div class="world" id="world"><svg class="links" id="links" viewBox="-6000 -6000 12000 12000" aria-hidden="true"></svg></div>
+    <div class="ui tb" id="tb" hidden></div>
+    <button type="button" class="ui lx" id="lx" hidden>Remove link</button>
+    <div class="ui banner" id="banner" hidden><span id="banner-t"></span><button type="button" id="banner-x">Cancel</button></div>
+    <div class="ui check" id="check">
+      <button type="button" class="ck-h" id="ck-h" aria-expanded="true" aria-controls="ck-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><b>Check your plan</b><span class="ck-n" id="ck-n"></span></button>
+      <div class="ck-b" id="ck-b"><ul class="ck-list" id="ck-list"></ul><div class="ck-notes" id="ck-notes"></div></div>
+    </div>
+    <div class="ui zoom" role="group" aria-label="Map controls">
+      <button type="button" id="z-undo" aria-label="Undo" title="Undo (Ctrl + Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      <button type="button" id="z-redo" aria-label="Redo" title="Redo (Ctrl + Shift + Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+      <span class="sep"></span>
+      <button type="button" id="z-out" aria-label="Zoom out">&minus;</button>
+      <button type="button" class="zl" id="z-reset" aria-label="Zoom to 100%" title="Zoom to 100%">100%</button>
+      <button type="button" id="z-in" aria-label="Zoom in">+</button>
+      <button type="button" class="fitb" id="z-fit" title="Show the whole map">Fit</button>
+    </div>
+    <button type="button" class="ui fab" id="fab" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Techniques</button>
+    <p class="ui hint" id="hint">Type in the dashed boxes · Drag the background to move · Ctrl + scroll or pinch to zoom · Double-click empty space for a new idea</p>
+  </section>
+</div>
+</div>
+<div class="menu" id="menu" role="dialog" aria-modal="false" hidden></div>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<footer class="site-foot">
+  <div class="school">School of Communication &amp; Design</div>
+  <div class="university">RMIT University Vietnam</div>
+  <div class="copyright">© 2026 Bin Youn · <a href="https://binyoun.com" target="_blank" rel="noopener">binyoun.com</a> · <a href="mailto:bin.youn@rmit.edu.vn">bin.youn@rmit.edu.vn</a></div>
+  <p class="disclaimer">An independent teaching resource made by Bin Youn for Creative Photography students. This is not an official RMIT University website. Canvas and the course guide are the official record: if anything here differs, Canvas is correct.</p>
+</footer>
+
+<script src="a1-techniques.js"></script>
+<script>
+// Root Map (A1 Visual Journals for now; AS2 to come, one saved map per assignment). Everything stays in this browser (localStorage), nothing is sent anywhere.
+(() => {
+"use strict";
+const COLS = window.A1_TECHNIQUES || [];
+const ASG = "a1", KEY = "cp-rootmap-" + ASG, OLD = "cp-a1-plan", THEME = "cp-guide-theme";
+const J = ["j1", "j2", "j3", "j4"];
+const FIXED = new Set(["root"].concat(J));
+const KMIN = 0.2, KMAX = 2, SVGNS = "http://www.w3.org/2000/svg";
+const KINDS = {
+  photo: { label: "Photo", ph: "What's in the frame? Subject, place, light", tip: "One of the 4 final photos in a journal. A composite, like a double exposure, joiner or collage, counts as one photo." },
+  idea: { label: "Idea", ph: "Write an idea", tip: "Anything else: a feeling, a memory, a question, a colour." },
+  place: { label: "Where and when", ph: "Location, day, time of day, light", tip: "Where and when you will shoot, and the light you need." },
+  props: { label: "Props and materials", ph: "What will you bring or make?", tip: "Filters, paper, lights, clothes, objects: what you need on the day." },
+  people: { label: "People", ph: "Who is in it? Ask them first", tip: "Anyone in your photos. Ask for their consent before you shoot." },
+  artist: { label: "Artist reference", ph: "Artist, work, year", tip: "An artist or work that inspires you. Put it on your mood board page and reference it in RMIT Harvard." }
+};
+const KIND_ORDER = ["photo", "idea", "place", "props", "people", "artist"];
+const SV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+const ICON = {
+  photo: SV + '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  idea: SV + '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
+  place: SV + '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+  props: SV + '<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg>',
+  people: SV + '<circle cx="12" cy="8" r="3.6"/><path d="M5 20.5c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg>',
+  artist: SV + '<path d="M6 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
+};
+const TECH = [];
+COLS.forEach(c => c.t.forEach((t, k) => TECH.push({ week: c.n, name: t[0], desc: t[1], key: c.n + "-" + k, ai: !!c.ai })));
+const techByName = name => TECH.find(t => t.name === name);
+const techByKey = key => TECH.find(t => t.key === key);
+
+const $ = s => document.querySelector(s);
+const stage = $("#stage"), world = $("#world"), svg = $("#links"), tb = $("#tb"), lx = $("#lx"), menu = $("#menu"), side = $("#side");
+const coarse = window.matchMedia("(pointer: coarse)").matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const str = (v, max) => typeof v === "string" ? v.slice(0, max || 2000) : "";
+function mk(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+// ---------- state ----------
+let S = { nodes: [], links: [] };
+let view = { x: 0, y: 0, k: 1 };
+let sel = null, selLink = null, selMid = null, connectFrom = null, drag = null, A = null, estimating = false;
+const els = new Map();
+const byId = id => S.nodes.find(n => n.id === id);
+const lkey = (a, b) => a < b ? a + "|" + b : b + "|" + a;
+let seq = 0;
+function newId() { let id; do { id = "n" + Date.now().toString(36).slice(-5) + (seq++).toString(36) + Math.random().toString(36).slice(2, 5); } while (byId(id)); return id; }
+
+function blank(narrow) {
+  const p = narrow ? [[-165, -330], [165, -330], [-165, 330], [165, 330]] : [[-470, -235], [470, -235], [-470, 235], [470, 235]];
+  return { nodes: [{ id: "root", t: "root", x: 0, y: 0, text: "" }].concat(J.map((id, i) => ({ id, t: "j", n: i + 1, x: p[i][0], y: p[i][1], subj: "", why: "" }))), links: [] };
+}
+const rank = n => n.t === "root" ? 0 : n.t === "j" ? 1 : 2;
+function clean(o) {
+  const def = blank(false), out = { nodes: [], links: [] }, seen = new Set();
+  const num = (v, d) => (typeof v === "number" && isFinite(v)) ? clamp(v, -5600, 5600) : d;
+  for (const n of (o && Array.isArray(o.nodes) ? o.nodes.slice(0, 400) : [])) {
+    if (!n || typeof n !== "object" || typeof n.id !== "string" || !/^[A-Za-z0-9_-]{1,40}$/.test(n.id) || seen.has(n.id)) continue;
+    const id = n.id, t = n.t;
+    if (!(t === "root" || t === "j" || t === "tech" || KINDS[t])) continue;
+    if ((t === "root") !== (id === "root") || (t === "j") !== J.includes(id)) continue;
+    const d = def.nodes.find(x => x.id === id);
+    const c = { id, t, x: num(n.x, d ? d.x : 0), y: num(n.y, d ? d.y : 0) };
+    if (t === "root") c.text = str(n.text);
+    else if (t === "j") { c.n = +id.slice(1); c.subj = str(n.subj); c.why = str(n.why); }
+    else if (t === "tech") {
+      c.name = str(n.name, 120); if (!c.name) continue;
+      const tt = techByName(c.name);
+      c.week = tt ? tt.week : (Number.isInteger(n.week) && n.week >= 1 && n.week <= 6 ? n.week : 0);
+      if (!c.week) continue;
+    } else c.text = str(n.text);
+    seen.add(id); out.nodes.push(c);
+  }
+  for (const d of def.nodes) if (!seen.has(d.id)) { out.nodes.push(d); seen.add(d.id); }
+  out.nodes.sort((a, b) => rank(a) - rank(b));
+  const lk = new Set();
+  for (const l of (o && Array.isArray(o.links) ? o.links.slice(0, 800) : [])) {
+    if (!l || !seen.has(l.a) || !seen.has(l.b) || l.a === l.b) continue;
+    if ((l.a === "root" && J.includes(l.b)) || (l.b === "root" && J.includes(l.a))) continue;
+    const k = lkey(l.a, l.b); if (lk.has(k)) continue;
+    lk.add(k); out.links.push({ a: l.a, b: l.b });
+  }
+  return out;
+}
+const hasContent = () => S.nodes.some(n => !FIXED.has(n.id) || (n.text || "").trim() || (n.subj || "").trim() || (n.why || "").trim());
+
+// ---------- analysis: which techniques, weeks and photos belong to each journal ----------
+function analyze() {
+  const adj = new Map(S.nodes.map(n => [n.id, []]));
+  for (const l of S.links) if (adj.has(l.a) && adj.has(l.b)) { adj.get(l.a).push(l.b); adj.get(l.b).push(l.a); }
+  const walk = start => { const seen = new Set([start]), order = [], q = [start]; while (q.length) { const id = q.shift(); for (const nb of adj.get(id) || []) { if (seen.has(nb) || FIXED.has(nb)) continue; seen.add(nb); order.push(nb); q.push(nb); } } return order; };
+  const branch = {}, techs = {}, weeks = {}, photos = {};
+  for (const j of J) {
+    branch[j] = walk(j);
+    const set = new Set(branch[j]);
+    techs[j] = branch[j].map(byId).filter(n => n && n.t === "tech");
+    weeks[j] = [...new Set(techs[j].map(n => n.week))];
+    photos[j] = S.nodes.filter(n => n.t === "photo" && set.has(n.id));
+  }
+  // give each journal its own week (a journal may combine techniques; it needs one week no other journal has)
+  const owner = {};
+  const tryJ = (j, seenW) => { for (const w of weeks[j]) { if (seenW.has(w)) continue; seenW.add(w); if (owner[w] === undefined || tryJ(owner[w], seenW)) { owner[w] = j; return true; } } return false; };
+  for (const j of J) tryJ(j, new Set());
+  const match = {}; for (const w in owner) match[owner[w]] = +w;
+  const home = new Map(); for (const j of J) for (const id of branch[j]) if (!home.has(id)) home.set(id, j);
+  const photoNo = new Map(); for (const j of J) photos[j].forEach((p, i) => { if (!photoNo.has(p.id)) photoNo.set(p.id, i + 1); });
+  const rootSide = walk("root");
+  const floating = S.nodes.filter(n => !FIXED.has(n.id) && !home.has(n.id));
+  return { branch, techs, weeks, photos, owner, match, home, photoNo, rootSide, floating };
+}
+const jWeek = (j, a) => (a || A).match[j] || (a || A).weeks[j][0] || 0;
+function label(n) {
+  if (!n) return "";
+  if (n.t === "root") return "your rễ-root idea";
+  if (n.t === "j") return "Journal " + n.n;
+  if (n.t === "tech") return n.name;
+  const no = n.t === "photo" && A && A.photoNo.get(n.id);
+  const base = no ? "Photo " + no : KINDS[n.t].label;
+  const tx = (n.text || "").trim();
+  return tx ? base + ": " + (tx.length > 28 ? tx.slice(0, 27) + "..." : tx) : base;
+}
+
+// ---------- sizes and placing new cards ----------
+const lines = (s, per) => Math.max(1, Math.ceil(((s || "").length || 1) / per));
+function est(n) {
+  if (n.t === "root") return [330, 130 + lines(n.text, 34) * 20];
+  if (n.t === "j") return [284, 150 + lines(n.subj, 26) * 21 + lines(n.why, 30) * 19];
+  if (n.t === "tech") return [Math.min(240, 60 + (n.name || "").length * 7.4), (n.name || "").length > 26 ? 56 : 36];
+  return [224, 36 + lines(n.text, 27) * 19];
+}
+function boxSize(n) { const d = !estimating && els.get(n.id); return d && d.offsetWidth ? [d.offsetWidth, d.offsetHeight] : est(n); }
+function overlapsAny(x, y, w, h, m) { return S.nodes.some(b => { const [bw, bh] = boxSize(b); return Math.abs(b.x - x) < (bw + w) / 2 + m && Math.abs(b.y - y) < (bh + h) / 2 + m; }); }
+function freeSpot(p, probe) {
+  const [w, h] = est(probe), [pw, ph] = boxSize(p);
+  const root = byId("root"), isRoot = p.id === "root";
+  const base = isRoot ? -Math.PI / 2 : Math.atan2(p.y - root.y, p.x - root.x);
+  const away = Math.sign(Math.cos(base) * Math.sin(base)) || 1; // grow away from the middle line, so branches don't meet
+  const offs = isRoot ? [0, 30, -30, 60, -60, 90, -90, 120, -120, 150, -150, 180] : [0, 1, 2, -1, 3, -2, 4, -3, 5, -4, 6, -5, 7, -6, 10].map(s => s * 18 * away);
+  for (let ring = 0; ring < 7; ring++) for (const o of offs) {
+    const a = base + o * Math.PI / 180, cx = Math.cos(a), cy = Math.sin(a);
+    const rx = Math.abs(cx) > 1e-3 ? ((pw + w) / 2 + 46) / Math.abs(cx) : Infinity;
+    const ry = Math.abs(cy) > 1e-3 ? ((ph + h) / 2 + 34) / Math.abs(cy) : Infinity;
+    const r = Math.min(rx, ry) + ring * 120, x = p.x + cx * r, y = p.y + cy * r;
+    if (!overlapsAny(x, y, w, h, 14)) return { x: Math.round(x), y: Math.round(y) };
+  }
+  return { x: Math.round(p.x + Math.cos(base) * 340), y: Math.round(p.y + Math.sin(base) * 340) };
+}
+function freeNear(x, y, probe) {
+  const [w, h] = est(probe);
+  for (let r = 0; r <= 1200; r += 50) for (let a = 0; a < 360; a += r ? 30 : 360) {
+    const px = x + r * Math.cos(a * Math.PI / 180), py = y + r * Math.sin(a * Math.PI / 180);
+    if (!overlapsAny(px, py, w, h, 14)) return { x: Math.round(px), y: Math.round(py) };
+  }
+  return { x: Math.round(x), y: Math.round(y) };
+}
+function attach(pid, t, extra) {
+  const p = byId(pid), probe = Object.assign({ t, text: "" }, extra);
+  const pos = freeSpot(p, probe);
+  const n = Object.assign({ id: newId(), t, x: pos.x, y: pos.y }, t === "tech" ? {} : { text: "" }, extra || {});
+  S.nodes.push(n); S.links.push({ a: pid, b: n.id });
+  return n;
+}
+
+// ---------- drawing ----------
+function mkTA(field, ph, aria, cls, nid) {
+  const ta = document.createElement("textarea");
+  ta.rows = 1; ta.dataset.f = field; ta.placeholder = ph; ta.setAttribute("aria-label", aria); ta.maxLength = 2000;
+  if (nid) ta.id = "t-" + nid + "-" + field;
+  if (cls) ta.className = cls;
+  return ta;
+}
+function lbl(cls, text, nid, field) { const l = mk("label", cls, text); l.htmlFor = "t-" + nid + "-" + field; return l; }
+function build(n) {
+  const d = mk("div", "node"); d.dataset.id = n.id; d.tabIndex = 0;
+  if (n.t === "root") {
+    d.classList.add("n-root"); d.setAttribute("role", "group"); d.setAttribute("aria-label", "rễ-root, your idea");
+    const rt = mk("div", "rt"); rt.appendChild(mk("span", null, "rễ")); rt.appendChild(document.createTextNode("-root")); d.appendChild(rt);
+    d.appendChild(lbl("lbl", "My idea", n.id, "text"));
+    d.appendChild(mkTA("text", "Type your idea: which part of you will the 4 journals explore? Where you come from, what you carry, who you are becoming.", "Your rễ-root idea", null, n.id));
+  } else if (n.t === "j") {
+    d.classList.add("n-j"); d.setAttribute("role", "group");
+    const hd = mk("div", "hd"); hd.appendChild(mk("span", "jn", "Journal " + n.n)); hd.appendChild(mk("span", "wkb")); d.appendChild(hd);
+    d.appendChild(lbl("lbl", "What will you photograph?", n.id, "subj"));
+    d.appendChild(mkTA("subj", "A person, place, object or ritual", "Journal " + n.n + ": what will you photograph?", "subj", n.id));
+    d.appendChild(lbl("lbl", "Why this technique?", n.id, "why"));
+    d.appendChild(mkTA("why", "What does it say that a straight photo can't?", "Journal " + n.n + ": why this technique?", "why", n.id));
+    const ft = mk("div", "ft"); for (let i = 0; i < 4; i++) ft.appendChild(mk("i")); ft.appendChild(mk("span", "pn"));
+    const b = mk("button", null, "+ Photo"); b.type = "button"; b.dataset.act = "photo"; b.setAttribute("aria-label", "Add a photo to Journal " + n.n); ft.appendChild(b);
+    d.appendChild(ft);
+  } else if (n.t === "tech") {
+    d.classList.add("n-t"); d.setAttribute("role", "group");
+    d.style.setProperty("--wc", "var(--w" + n.week + ")");
+    d.appendChild(mk("span", "wb", "W" + n.week)); d.appendChild(mk("span", "tn", n.name));
+    const t = techByName(n.name); d.title = "Week " + n.week + (t ? ". " + t.desc : "");
+    d.setAttribute("aria-label", "Technique: " + n.name + ", Week " + n.week);
+  } else {
+    d.classList.add("n-c", "n-" + n.t); d.setAttribute("role", "group");
+    const ck = lbl("ck", null, n.id, "text"); ck.innerHTML = ICON[n.t]; ck.appendChild(mk("span", "kl", KINDS[n.t].label)); d.appendChild(ck);
+    d.appendChild(mkTA("text", KINDS[n.t].ph, KINDS[n.t].label, null, n.id));
+  }
+  const port = mk("button", "port"); port.type = "button"; port.innerHTML = ICON.plus; port.tabIndex = -1;
+  port.title = "Click to add, drag to connect"; port.setAttribute("aria-label", "Add or connect"); d.appendChild(port);
+  return d;
+}
+function autosize(ta) { ta.style.height = "auto"; ta.style.height = (ta.scrollHeight + 2) + "px"; }
+function place(n, d) { d.style.transform = "translate(" + n.x + "px, " + n.y + "px) translate(-50%, -50%)"; }
+function update(n, d) {
+  place(n, d);
+  d.querySelectorAll("textarea").forEach(ta => { const v = n[ta.dataset.f] || ""; if (ta.value !== v) ta.value = v; autosize(ta); });
+  d.classList.toggle("sel", sel === n.id);
+}
+function renderAll() {
+  for (const [id, d] of els) if (!byId(id)) { d.remove(); els.delete(id); }
+  for (const n of S.nodes) { let d = els.get(n.id); if (!d) { d = build(n); els.set(n.id, d); world.appendChild(d); } update(n, d); }
+  if (sel && !byId(sel)) sel = null;
+  if (selLink && !S.links.some(l => lkey(l.a, l.b) === selLink)) selLink = null;
+  decorate(); drawLinks(); placeOverlay(); updUndo();
+}
+function decorate() {
+  A = analyze();
+  for (const j of J) {
+    const d = els.get(j); if (!d) continue;
+    const w = jWeek(j), clash = !A.match[j] && A.weeks[j].length > 0;
+    d.style.setProperty("--jc", w ? "var(--w" + w + ")" : "var(--line)");
+    const b = d.querySelector(".wkb");
+    b.className = "wkb" + (clash ? " clash" : w ? "" : " none");
+    b.textContent = clash ? "Week " + w + " taken" : w ? "Week " + w : "No technique";
+    const np = A.photos[j].length;
+    d.querySelectorAll(".ft i").forEach((i, k) => i.classList.toggle("on", k < np));
+    d.querySelector(".pn").textContent = np > 4 ? np + " photo ideas, pick 4" : np + " of 4 photos";
+    d.setAttribute("aria-label", "Journal " + j.slice(1) + (w ? ", Week " + w : ", no technique yet"));
+  }
+  for (const n of S.nodes) {
+    if (FIXED.has(n.id)) continue;
+    const d = els.get(n.id); if (!d) continue;
+    const home = A.home.get(n.id);
+    if (n.t === "photo") {
+      const no = A.photoNo.get(n.id);
+      d.querySelector(".kl").textContent = no ? "Photo " + no : "Photo";
+      const w = home ? jWeek(home) : 0;
+      d.style.setProperty("--jc", w ? "var(--w" + w + ")" : "var(--line)");
+      d.setAttribute("aria-label", (no ? "Photo " + no : "Photo") + (home ? " in Journal " + home.slice(1) : ", not in a journal yet"));
+    } else if (n.t !== "tech") d.setAttribute("aria-label", KINDS[n.t].label);
+    d.classList.toggle("orphan", !home && (n.t === "tech" || n.t === "photo"));
+  }
+  document.querySelectorAll(".wk").forEach(box => {
+    const j = A.owner[box.dataset.week];
+    box.classList.toggle("on", !!j);
+    box.querySelector(".used").textContent = j ? "Journal " + j.slice(1) : "";
+  });
+  renderChecks();
+}
+function nodeBox(n) { const [w, h] = boxSize(n); return { x: n.x, y: n.y, w, h }; }
+function anchor(b, tx, ty) {
+  const dx = tx - b.x, dy = ty - b.y;
+  if (Math.abs(dx) * b.h >= Math.abs(dy) * b.w) return { x: b.x + Math.sign(dx || 1) * b.w / 2, y: b.y, h: true };
+  return { x: b.x, y: b.y + Math.sign(dy || 1) * b.h / 2, h: false };
+}
+function curve(p, q) {
+  const a = anchor(p, q.x, q.y), b = anchor(q, p.x, p.y);
+  const c1 = a.h ? { x: a.x + (b.x - a.x) / 2, y: a.y } : { x: a.x, y: a.y + (b.y - a.y) / 2 };
+  const c2 = b.h ? { x: b.x + (a.x - b.x) / 2, y: b.y } : { x: b.x, y: b.y + (a.y - b.y) / 2 };
+  const f = v => v.toFixed(1);
+  return { a, b, c1, c2, d: "M" + f(a.x) + " " + f(a.y) + " C" + f(c1.x) + " " + f(c1.y) + " " + f(c2.x) + " " + f(c2.y) + " " + f(b.x) + " " + f(b.y),
+    mid: { x: (a.x + 3 * c1.x + 3 * c2.x + b.x) / 8, y: (a.y + 3 * c1.y + 3 * c2.y + b.y) / 8 } };
+}
+function linkKind(na, nb, a) {
+  if ((na.t === "root" && nb.t === "j") || (nb.t === "root" && na.t === "j")) return { kind: "trunk", w: 4 };
+  const t = na.t === "tech" ? na : nb.t === "tech" ? nb : null;
+  if (t) return { kind: "week", week: t.week, w: 2.5 };
+  const j = na.t === "j" ? na : nb.t === "j" ? nb : null;
+  if (j && jWeek(j.id, a)) return { kind: "week", week: jWeek(j.id, a), w: 2.5 };
+  return { kind: "line", w: 2 };
+}
+const allLinks = () => J.map(j => ({ a: "root", b: j, fixed: true })).concat(S.links);
+function drawLinks() {
+  const out = []; selMid = null;
+  for (const l of allLinks()) {
+    const na = byId(l.a), nb = byId(l.b); if (!na || !nb) continue;
+    const cv = curve(nodeBox(na), nodeBox(nb)), lk = linkKind(na, nb), k = lkey(l.a, l.b);
+    const c = lk.kind === "trunk" ? "var(--accent)" : lk.kind === "week" ? "var(--w" + lk.week + ")" : "var(--line)";
+    const isSel = !l.fixed && selLink === k;
+    out.push('<path class="ln' + (isSel ? " sel" : "") + '" d="' + cv.d + '" style="stroke:' + c + ";stroke-width:" + lk.w + "px" + (l.fixed ? ";opacity:.8" : "") + '"/>');
+    if (!l.fixed) out.push('<path class="hit" data-k="' + k + '" d="' + cv.d + '"/>');
+    if (isSel) selMid = cv.mid;
+  }
+  svg.innerHTML = out.join("");
+}
+let rafDraw = 0;
+const drawSoon = () => { if (!rafDraw) rafDraw = requestAnimationFrame(() => { rafDraw = 0; drawLinks(); placeOverlay(); }); };
+
+// ---------- view ----------
+function applyView() {
+  world.style.transform = "translate(" + view.x + "px, " + view.y + "px) scale(" + view.k + ")";
+  let g = 26 * view.k; while (g < 13) g *= 2;
+  stage.style.setProperty("--gs", g + "px");
+  stage.style.backgroundPosition = view.x + "px " + view.y + "px";
+  $("#z-reset").textContent = Math.round(view.k * 100) + "%";
+  placeOverlay();
+}
+const toScreen = (x, y) => ({ x: view.x + x * view.k, y: view.y + y * view.k });
+function toWorld(cx, cy) { const r = stage.getBoundingClientRect(); return { x: (cx - r.left - view.x) / view.k, y: (cy - r.top - view.y) / view.k }; }
+const centerWorld = () => ({ x: (stage.clientWidth / 2 - view.x) / view.k, y: (stage.clientHeight / 2 - view.y) / view.k });
+function zoomAt(sx, sy, f) {
+  const k = clamp(view.k * f, KMIN, KMAX), r = k / view.k;
+  view.x = sx - (sx - view.x) * r; view.y = sy - (sy - view.y) * r; view.k = k;
+  applyView(); saveSoon();
+}
+const zoomBy = f => zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, f);
+function fit() {
+  const W = stage.clientWidth, H = stage.clientHeight; if (!W || !H) return;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const n of S.nodes) { const b = nodeBox(n); x0 = Math.min(x0, b.x - b.w / 2); y0 = Math.min(y0, b.y - b.h / 2); x1 = Math.max(x1, b.x + b.w / 2); y1 = Math.max(y1, b.y + b.h / 2); }
+  const right = rightInset(), top = topInset(), pad = 30, bottom = 56;
+  const k = clamp(Math.min((W - right - pad * 2) / (x1 - x0), (H - top - bottom - pad * 2) / (y1 - y0)), KMIN, 1.1);
+  view.k = k;
+  view.x = (W - right) / 2 - (x0 + x1) / 2 * k;
+  view.y = top + (H - top - bottom) / 2 - (y0 + y1) / 2 * k;
+  applyView(); saveSoon();
+}
+// on a wide screen the open plan check covers the right edge of the map: keep cards out from under it
+function rightInset() { const ck = $("#check"); return stage.clientWidth > 980 && !ck.classList.contains("closed") ? ck.offsetWidth + 24 : 0; }
+// on a narrow screen it sits across the top instead
+function topInset() { const ck = $("#check"); return stage.clientWidth <= 980 ? ck.offsetHeight + 18 : 0; }
+function ensureVisible(n) {
+  const d = els.get(n.id); if (!d) return;
+  const W = stage.clientWidth - rightInset(), H = stage.clientHeight, m = 24;
+  const w = d.offsetWidth * view.k, h = d.offsetHeight * view.k, c = toScreen(n.x, n.y);
+  let dx = 0, dy = 0;
+  if (c.x + w / 2 > W - m) dx = W - m - (c.x + w / 2); if (c.x - w / 2 + dx < m) dx = m - (c.x - w / 2);
+  const tm = m + topInset();
+  if (c.y + h / 2 > H - 60) dy = H - 60 - (c.y + h / 2); if (c.y - h / 2 + dy < tm) dy = tm - (c.y - h / 2);
+  if (dx || dy) { view.x += dx; view.y += dy; applyView(); saveSoon(); }
+}
+stage.addEventListener("scroll", () => { stage.scrollLeft = 0; stage.scrollTop = 0; }); // focus must never scroll the map box itself
+
+// ---------- selection, toolbar, connecting ----------
+function select(id) {
+  if (sel === id && !selLink) return;
+  sel = id; selLink = null;
+  for (const [k, d] of els) d.classList.toggle("sel", k === id);
+  tb.dataset.for = ""; drawLinks(); placeOverlay();
+}
+function deselect() { if (!sel && !selLink) return; sel = null; selLink = null; for (const d of els.values()) d.classList.remove("sel"); drawLinks(); placeOverlay(); }
+function buildToolbar(n) {
+  if (tb.dataset.for === n.id) return;
+  tb.dataset.for = n.id; tb.innerHTML = "";
+  const add = (text, act, cls, aria) => { const b = mk("button", cls || null, text); b.type = "button"; b.dataset.act = act; if (aria) b.setAttribute("aria-label", aria); tb.appendChild(b); };
+  if (n.t === "j") add("+ Photo", "photo");
+  add("+ Add", "add", null, "Add to " + label(n));
+  add("Connect", "connect", null, "Connect " + label(n) + " to another card");
+  if (!FIXED.has(n.id)) add("Delete", "del", "del", "Delete " + label(n));
+}
+function placeOverlay() {
+  const moving = drag && drag.moved && (drag.type === "node" || drag.type === "link");
+  if (sel && byId(sel) && !moving && !connectFrom) {
+    const n = byId(sel), d = els.get(sel);
+    buildToolbar(n); tb.hidden = false;
+    const c = toScreen(n.x, n.y), h = d.offsetHeight * view.k, W = stage.clientWidth, H = stage.clientHeight, tw = tb.offsetWidth, th = tb.offsetHeight;
+    let left = c.x - tw / 2, top = c.y - h / 2 - th - 12;
+    if (top < 8) top = c.y + h / 2 + 12;
+    tb.style.left = clamp(left, 8, Math.max(8, W - tw - 8)) + "px";
+    tb.style.top = clamp(top, 8, Math.max(8, H - th - 8)) + "px";
+  } else { tb.hidden = true; tb.dataset.for = ""; }
+  if (selLink && selMid && !moving) { const c = toScreen(selMid.x, selMid.y); lx.hidden = false; lx.style.left = c.x + "px"; lx.style.top = c.y + "px"; }
+  else lx.hidden = true;
+}
+function banner(text) { const b = $("#banner"); if (text) { $("#banner-t").textContent = text; b.hidden = false; } else b.hidden = true; }
+function startConnect(id) { closeMenu(); connectFrom = id; stage.classList.add("connect"); placeOverlay(); banner("Now tap the card to connect to " + label(byId(id))); }
+function endConnect() { if (!connectFrom) return; connectFrom = null; stage.classList.remove("connect"); banner(null); placeOverlay(); }
+$("#banner-x").addEventListener("click", endConnect);
+
+// ---------- changes ----------
+function addLink(a, b) {
+  if (a === b || !byId(a) || !byId(b)) return false;
+  if ((a === "root" && J.includes(b)) || (b === "root" && J.includes(a))) { say("Journals are always connected to your rễ-root idea."); return false; }
+  const k = lkey(a, b);
+  if (S.links.some(l => lkey(l.a, l.b) === k)) { say("Those two are already connected."); return false; }
+  S.links.push({ a, b }); renderAll(); commit();
+  announce(label(byId(a)) + " connected to " + label(byId(b)) + ".");
+  return true;
+}
+function removeLink(k) { S.links = S.links.filter(l => lkey(l.a, l.b) !== k); selLink = null; renderAll(); commit(); announce("Link removed."); }
+function removeNode(id) {
+  if (FIXED.has(id)) return;
+  const n = byId(id), name = label(n);
+  S.nodes = S.nodes.filter(m => m.id !== id); S.links = S.links.filter(l => l.a !== id && l.b !== id);
+  sel = null; renderAll(); commit(); say(name + " deleted. Undo brings it back.");
+}
+function sameTechIn(pid, name) {
+  const p = byId(pid); if (!p) return null;
+  const near = S.links.filter(l => l.a === pid || l.b === pid).map(l => byId(l.a === pid ? l.b : l.a));
+  const inBranch = p.t === "j" ? analyze().branch[pid].map(byId) : [];
+  return near.concat(inBranch).find(m => m && m.t === "tech" && m.name === name) || null;
+}
+function addChild(pid, t, extra, at) {
+  const p = byId(pid);
+  if (t === "tech" && p) { const dup = sameTechIn(pid, extra.name); if (dup) { select(dup.id); ensureVisible(dup); say(label(p) + " already uses " + extra.name + "."); return null; } }
+  let n;
+  if (at) { n = Object.assign({ id: newId(), t, x: Math.round(at.x), y: Math.round(at.y) }, t === "tech" ? {} : { text: "" }, extra || {}); S.nodes.push(n); if (p) S.links.push({ a: pid, b: n.id }); }
+  else n = attach(pid, t, extra);
+  renderAll(); select(n.id); commit(); ensureVisible(n);
+  if (t === "tech") announce(n.name + " (Week " + n.week + ") added to " + label(p) + ".");
+  else focusText(n.id);
+  return n;
+}
+function addLoose(t, extra, at) {
+  const probe = Object.assign({ t, text: "" }, extra || {});
+  const c = at || centerWorld(), pos = at ? at : freeNear(c.x, c.y, probe);
+  const n = Object.assign({ id: newId(), t, x: Math.round(pos.x), y: Math.round(pos.y) }, t === "tech" ? {} : { text: "" }, extra || {});
+  S.nodes.push(n); renderAll(); select(n.id); commit(); ensureVisible(n);
+  if (t !== "tech") focusText(n.id); else announce(n.name + " is on the map. Connect it to a journal.");
+  return n;
+}
+function focusText(id) {
+  const d = els.get(id); if (!d) return;
+  const all = [...d.querySelectorAll("textarea")], ta = all.find(t => !t.value.trim()) || all[0];
+  if (ta) ta.focus({ preventScroll: true });
+}
+let animRaf = 0;
+const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function animateView(to, ms) {
+  cancelAnimationFrame(animRaf);
+  if (still) { Object.assign(view, to); applyView(); saveSoon(); return; }
+  const from = Object.assign({}, view), t0 = performance.now();
+  const step = now => {
+    const p = Math.min(1, (now - t0) / (ms || 240)), e = 1 - Math.pow(1 - p, 3);
+    view.x = from.x + (to.x - from.x) * e; view.y = from.y + (to.y - from.y) * e; view.k = from.k + (to.k - from.k) * e;
+    applyView(); if (p < 1) animRaf = requestAnimationFrame(step); else saveSoon();
+  };
+  animRaf = requestAnimationFrame(step);
+}
+// typing into a box while zoomed far out: zoom in on that card so the text is readable
+function readable(n) {
+  const kMin = coarse ? 0.8 : 0.72, k = coarse ? 0.95 : 1;
+  if (!n || view.k >= kMin) return false;
+  const W = stage.clientWidth - rightInset(), H = stage.clientHeight;
+  animateView({ k, x: W / 2 - n.x * k, y: H * (coarse ? 0.3 : 0.42) - n.y * k });
+  return true;
+}
+
+// ---------- undo, saving ----------
+const hist = { stack: [], i: -1 };
+const snap = () => JSON.stringify({ nodes: S.nodes, links: S.links });
+function commit() {
+  const s = snap();
+  if (hist.stack[hist.i] === s) return;
+  hist.stack = hist.stack.slice(0, hist.i + 1); hist.stack.push(s);
+  if (hist.stack.length > 100) hist.stack.shift();
+  hist.i = hist.stack.length - 1; updUndo(); saveSoon();
+}
+let commitT = 0; const commitSoon = () => { clearTimeout(commitT); commitT = setTimeout(commit, 700); };
+function restore(s) { const o = JSON.parse(s); S.nodes = o.nodes; S.links = o.links; sel = null; selLink = null; endConnect(); renderAll(); saveSoon(); }
+function undo() { clearTimeout(commitT); commit(); if (hist.i <= 0) return; hist.i--; restore(hist.stack[hist.i]); say("Undone."); }
+function redo() { if (hist.i >= hist.stack.length - 1) return; hist.i++; restore(hist.stack[hist.i]); say("Redone."); }
+function updUndo() { $("#z-undo").disabled = hist.i <= 0; $("#z-redo").disabled = hist.i >= hist.stack.length - 1; }
+let saveT = 0;
+function saveSoon() { clearTimeout(saveT); saveT = setTimeout(saveNow, 300); }
+function summary() { const a = A || analyze(), weeks = {}; for (const w in a.owner) weeks[w] = "Journal " + a.owner[w].slice(1); return { weeks }; }
+function saveNow() {
+  const s = $("#saved");
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ app: "cp-rootmap", asg: ASG, v: 1, savedAt: new Date().toISOString(), view, nodes: S.nodes, links: S.links, summary: summary() }));
+    s.className = "saved"; s.textContent = "Saved in this browser";
+  } catch (e) { s.className = "saved no"; s.textContent = "Not saved: this browser blocks storage. Use Save file."; }
+}
+let sayT = 0;
+function say(text, warn) { const m = $("#msg"); m.textContent = text; m.className = "msg" + (warn ? " warn" : ""); clearTimeout(sayT); sayT = setTimeout(() => { m.textContent = ""; }, 7000); }
+function announce(text) { const l = $("#live"); l.textContent = ""; setTimeout(() => { l.textContent = text; }, 30); }
+
+// ---------- the plan check ----------
+const weekList = ws => ws.length === 1 ? "Week " + ws[0] : "Weeks " + ws.slice(0, -1).join(", ") + " and " + ws[ws.length - 1];
+function checks() {
+  const js = J.map(byId);
+  const nT = J.filter(j => A.techs[j].length).length, nW = Object.keys(A.match).length;
+  const nS = js.filter(j => j.subj.trim()).length, nY = js.filter(j => j.why.trim()).length;
+  const nP = J.reduce((s, j) => s + Math.min(4, A.photos[j].length), 0);
+  return [
+    [!!byId("root").text.trim(), "Your rễ-root idea is in the centre"],
+    [nT === 4, "Each journal has a technique (" + nT + " of 4)"],
+    [nW === 4, "4 different weeks, one per journal (" + nW + " of 4)"],
+    [nS === 4, "Each journal says what you will photograph (" + nS + " of 4)"],
+    [nY === 4, "Each journal says why the technique fits (" + nY + " of 4)"],
+    [nP === 16, "4 photos planned for each journal (" + nP + " of 16)"]
+  ];
+}
+function renderChecks() {
+  const rows = checks(), done = rows.filter(r => r[0]).length;
+  const list = $("#ck-list"); list.innerHTML = "";
+  rows.forEach(r => { const li = mk("li", r[0] ? "y" : "n"); li.appendChild(mk("i")); li.appendChild(mk("span", null, r[1])); list.appendChild(li); });
+  const n = $("#ck-n"); n.textContent = done + " of 6"; n.className = "ck-n" + (done === 6 ? " all" : "");
+  const notes = $("#ck-notes"); notes.innerHTML = "";
+  const note = (cls, text) => notes.appendChild(mk("p", cls, text));
+  for (const j of J) {
+    if (A.match[j] || !A.weeks[j].length) continue;
+    const owners = [...new Set(A.weeks[j].map(w => A.owner[w]).filter(Boolean))].map(o => "Journal " + o.slice(1));
+    note("bad", "Journal " + j.slice(1) + ": " + weekList(A.weeks[j]) + (A.weeks[j].length > 1 ? " are" : " is") + " already used by " + owners.join(" and ") + ". Connect a technique from another week.");
+  }
+  const w3 = J.filter(j => A.weeks[j].includes(3)).map(j => "Journal " + j.slice(1));
+  if (w3.length) note("ai", "Week 3 (Beyond the Lens) in " + w3.join(" and ") + ": AI on images is accepted only in a Week 3 journal. State the tool, the photos it was used on and what it did, and reference it.");
+  const ft = A.floating.filter(m => m.t === "tech").length, fp = A.floating.filter(m => m.t === "photo").length;
+  if (ft || fp) {
+    const parts = []; if (ft) parts.push(ft + (ft > 1 ? " techniques" : " technique")); if (fp) parts.push(fp + (fp > 1 ? " photos" : " photo"));
+    note("tip", parts.join(" and ") + (ft + fp > 1 ? " are" : " is") + " not connected to a journal yet, so " + (ft + fp > 1 ? "they don't" : "it doesn't") + " count. Drag from the + on the card to a journal.");
+  }
+  if (done === 6) note("ok", "Your plan is ready. Save it as an image or copy it, and bring it to your consultation.");
+  note("tip", "On the shoot day, photograph your setup too: it goes on your behind-the-scenes page.");
+}
+$("#ck-h").addEventListener("click", () => { const c = $("#check"), open = c.classList.toggle("closed"); $("#ck-h").setAttribute("aria-expanded", open ? "false" : "true"); });
+
+// ---------- side board ----------
+(function buildSide() {
+  const pal = $("#pal");
+  COLS.forEach(c => {
+    const box = mk("div", "wk"); box.dataset.week = c.n; box.style.setProperty("--wc", "var(--w" + c.n + ")");
+    const h = mk("div", "wk-h"); h.appendChild(mk("span", "cn", "Week " + c.n)); h.appendChild(mk("span", "nm", c.name)); h.appendChild(mk("span", "used"));
+    box.appendChild(h);
+    const chips = mk("div", "chips");
+    c.t.forEach(t => { const b = mk("button", "chip", t[0]); b.type = "button"; b.style.setProperty("--wc", "var(--w" + c.n + ")"); b.dataset.tech = t[0]; b.title = t[1]; chips.appendChild(b); });
+    box.appendChild(chips);
+    if (c.ai) box.appendChild(mk("div", "ai", "Beyond the Lens: AI on images is accepted in a Week 3 journal only, declared and referenced."));
+    pal.appendChild(box);
+  });
+  const kinds = $("#kinds");
+  KIND_ORDER.forEach(k => { const b = mk("button", "chip k-" + k); b.type = "button"; b.dataset.kind = k; b.innerHTML = ICON[k]; b.appendChild(document.createTextNode(KINDS[k].label)); b.title = KINDS[k].tip; kinds.appendChild(b); });
+})();
+const chipSpec = c => c.dataset.tech ? { kind: "tech", t: techByName(c.dataset.tech) } : { kind: c.dataset.kind };
+function useChip(spec, targetId, at) {
+  if (spec.kind === "tech") { if (!spec.t) return; const extra = { name: spec.t.name, week: spec.t.week }; if (targetId) addChild(targetId, "tech", extra); else addLoose("tech", extra, at); }
+  else if (targetId) addChild(targetId, spec.kind, null); else addLoose(spec.kind, null, at);
+  if (window.matchMedia("(max-width: 860px)").matches) openSide(false);
+}
+
+// ---------- pop-up menus ----------
+let menuFor = null;
+function closeMenu(restore) { if (menu.hidden) return; menu.hidden = true; menu.innerHTML = ""; const f = menuFor; menuFor = null; if (restore && f && document.body.contains(f) && f.offsetParent) f.focus({ preventScroll: true }); }
+function showMenu(anchorEl) {
+  menu.hidden = false; menuFor = anchorEl || null;
+  const W = window.innerWidth, H = window.innerHeight, mw = menu.offsetWidth, mh = menu.offsetHeight;
+  if (W < 600) { menu.style.left = "12px"; menu.style.top = Math.max(12, H - mh - 12) + "px"; }
+  else {
+    const r = anchorEl ? anchorEl.getBoundingClientRect() : { left: W / 2, right: W / 2, top: H / 3, bottom: H / 3 };
+    let left = r.right + 8, top = r.top - 8;
+    if (left + mw > W - 12) left = r.left - mw - 8;
+    if (left < 12) { left = clamp(r.left, 12, W - mw - 12); top = r.bottom + 8; }
+    menu.style.left = left + "px"; menu.style.top = clamp(top, 12, Math.max(12, H - mh - 12)) + "px";
+  }
+  const first = menu.querySelector("button"); if (first) first.focus({ preventScroll: true });
+}
+function menuItem(text, sub, onPick, warn, icon) {
+  const b = mk("button", "mi" + (warn ? " warn" : "") + (icon ? " row" : "")); b.type = "button";
+  if (icon) { b.innerHTML = ICON[icon]; b.classList.add("k-" + icon); const t = mk("span"); t.appendChild(mk("span", null, text)); if (sub) { t.appendChild(document.createElement("br")); t.appendChild(mk("small", null, sub)); } b.appendChild(t); }
+  else { b.appendChild(mk("span", null, text)); if (sub) b.appendChild(mk("small", null, sub)); }
+  b.addEventListener("click", () => { closeMenu(); onPick(); });
+  menu.appendChild(b);
+}
+function targetsMenu(spec, anchorEl) {
+  menu.innerHTML = "";
+  const h = mk("div", "m-h");
+  if (spec.kind === "tech") { const cn = mk("span", "cn", "Week " + spec.t.week); cn.style.background = "var(--w" + spec.t.week + ")"; h.appendChild(cn); h.appendChild(mk("span", null, spec.t.name)); }
+  else { h.innerHTML = ICON[spec.kind]; h.classList.add("k-" + spec.kind); h.appendChild(mk("span", null, KINDS[spec.kind].label)); }
+  menu.appendChild(h);
+  menu.appendChild(mk("p", "m-d", spec.kind === "tech" ? spec.t.desc : KINDS[spec.kind].tip));
+  menu.appendChild(mk("div", "m-l", "Add to"));
+  for (const j of J) {
+    let sub = A.techs[j].length ? A.techs[j].map(t => t.name + " (W" + t.week + ")").join(" + ") : "No technique yet", warn = false;
+    if (spec.kind === "tech") {
+      const own = A.owner[spec.t.week];
+      if (own && own !== j && !A.match[j]) { sub = "Week " + spec.t.week + " is already Journal " + own.slice(1) + "'s week"; warn = true; }
+      else if (A.techs[j].some(t => t.name === spec.t.name)) sub = "Already in this journal";
+    } else if (spec.kind === "photo") sub = A.photos[j].length + " of 4 photos planned";
+    menuItem("Journal " + j.slice(1), sub, () => useChip(spec, j), warn);
+  }
+  const s = sel && byId(sel);
+  if (s && s.t !== "j" && s.t !== "root" && !(spec.kind === "tech" && s.t === "tech" && s.name === spec.t.name)) menuItem("The selected card", label(s), () => useChip(spec, s.id));
+  if (spec.kind !== "tech" && spec.kind !== "photo") menuItem("Your rễ-root idea", "Something about the whole set", () => useChip(spec, "root"));
+  menuItem("On its own", "Connect it later", () => useChip(spec, null));
+  showMenu(anchorEl);
+}
+function kindsMenu(pid, anchorEl) {
+  const p = byId(pid); if (!p) return;
+  menu.innerHTML = "";
+  menu.appendChild(mk("div", "m-l", "Add to " + label(p)));
+  KIND_ORDER.forEach(k => menuItem(KINDS[k].label, KINDS[k].tip, () => addChild(pid, k), false, k));
+  menu.appendChild(mk("p", "m-d", "Techniques come from the technique board."));
+  showMenu(anchorEl);
+}
+document.addEventListener("pointerdown", e => { if (!menu.hidden && !menu.contains(e.target) && !e.target.closest(".chip, .port, .tb")) closeMenu(); }, true);
+
+// chips: tap for the menu, or drag (mouse or pen) onto the map
+let pd = null, suppressChipClick = false;
+side.addEventListener("click", e => {
+  const c = e.target.closest(".chip"); if (!c) return;
+  if (suppressChipClick) { suppressChipClick = false; return; }
+  const spec = chipSpec(c); if (spec.kind === "tech" && !spec.t) return;
+  if (!menu.hidden && menuFor === c) { closeMenu(); return; }
+  targetsMenu(spec, c);
+});
+side.addEventListener("pointerdown", e => {
+  const c = e.target.closest(".chip");
+  if (!c || e.pointerType === "touch" || e.button !== 0) return;
+  e.preventDefault();
+  pd = { c, pid: e.pointerId, x: e.clientX, y: e.clientY, started: false };
+});
+function nodeAt(cx, cy) { const t = document.elementFromPoint(cx, cy), d = t && t.closest && t.closest(".node"); return d && stage.contains(d) ? d.dataset.id : null; }
+function overStage(cx, cy) { const t = document.elementFromPoint(cx, cy); return !!(t && stage.contains(t) && !t.closest(".ui")); }
+let dropOn = null;
+function setDrop(id) { if (dropOn === id) return; if (dropOn && els.get(dropOn)) els.get(dropOn).classList.remove("drop"); dropOn = id; if (id && els.get(id)) els.get(id).classList.add("drop"); }
+document.addEventListener("pointermove", e => {
+  if (!pd || e.pointerId !== pd.pid) return;
+  if (!pd.started) {
+    if (Math.hypot(e.clientX - pd.x, e.clientY - pd.y) < 6) return;
+    pd.started = true; closeMenu();
+    pd.ghost = pd.c.cloneNode(true); pd.ghost.classList.add("dragghost"); pd.ghost.removeAttribute("title");
+    document.body.appendChild(pd.ghost); document.body.classList.add("chipdrag");
+  }
+  pd.ghost.style.left = e.clientX + "px"; pd.ghost.style.top = e.clientY + "px";
+  setDrop(nodeAt(e.clientX, e.clientY));
+});
+function endChipDrag(e) {
+  if (!pd || e.pointerId !== pd.pid) return;
+  const p = pd; pd = null;
+  if (!p.started) return;
+  p.ghost.remove(); document.body.classList.remove("chipdrag"); setDrop(null);
+  suppressChipClick = true; setTimeout(() => { suppressChipClick = false; }, 50);
+  if (e.type !== "pointerup") return;
+  const spec = chipSpec(p.c), id = nodeAt(e.clientX, e.clientY);
+  if (id) useChip(spec, id);
+  else if (overStage(e.clientX, e.clientY)) useChip(spec, null, toWorld(e.clientX, e.clientY));
+}
+document.addEventListener("pointerup", endChipDrag);
+document.addEventListener("pointercancel", endChipDrag);
+function openSide(open) { side.classList.toggle("open", open); $("#fab").setAttribute("aria-expanded", open ? "true" : "false"); if (open) { const f = side.querySelector(".chip"); if (f) f.focus({ preventScroll: true }); } }
+$("#fab").addEventListener("click", () => openSide(!side.classList.contains("open")));
+$("#side-x").addEventListener("click", () => { openSide(false); $("#fab").focus(); });
+
+// ---------- pointer: pan, pinch, move cards, drag links ----------
+const pts = new Map();
+let lastTap = null, lastDown = 0, eatClick = false;
+// the click that follows dragging a card must not land on a label (that would jump into its box); map buttons are never affected
+stage.addEventListener("click", e => { if (eatClick && !e.target.closest(".ui")) { eatClick = false; e.preventDefault(); e.stopPropagation(); } }, true);
+function capture(e) { try { stage.setPointerCapture(e.pointerId); } catch (err) {} }
+function startPinch() {
+  const [p1, p2] = [...pts.values()];
+  if (drag && drag.type === "node" && drag.moved) commit();
+  if (drag && drag.type === "link") { clearTmp(); setDrop(null); }
+  drag = { type: "pinch", moved: true, d0: Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1, k0: view.k, mx: (p1.x + p2.x) / 2, my: (p1.y + p2.y) / 2, vx: view.x, vy: view.y };
+  stage.classList.remove("panning"); placeOverlay();
+}
+function pinchMove() {
+  const v = [...pts.values()]; if (v.length < 2) return;
+  const [p1, p2] = v, r = stage.getBoundingClientRect();
+  const k = clamp(drag.k0 * Math.hypot(p2.x - p1.x, p2.y - p1.y) / drag.d0, KMIN, KMAX);
+  const wx = (drag.mx - r.left - drag.vx) / drag.k0, wy = (drag.my - r.top - drag.vy) / drag.k0;
+  view.k = k; view.x = (p1.x + p2.x) / 2 - r.left - wx * k; view.y = (p1.y + p2.y) / 2 - r.top - wy * k;
+  applyView();
+}
+function ownBranch(j) { const mine = new Set(A.branch[j]); for (const o of J) if (o !== j) for (const id of A.branch[o]) mine.delete(id); return [...mine]; }
+stage.addEventListener("pointerdown", e => {
+  lastDown = Date.now(); eatClick = false;
+  if (e.target.closest(".ui")) return;
+  if (e.pointerType === "mouse" && e.button !== 0 && e.button !== 1) return;
+  closeMenu();
+  pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pts.size === 2) { startPinch(); return; }
+  if (pts.size > 2) return;
+  const nodeEl = e.target.closest(".node"), port = e.target.closest(".port");
+  if (e.pointerType === "mouse" && e.button === 1) { e.preventDefault(); drag = { type: "pan", pid: e.pointerId, sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y, moved: false }; capture(e); return; }
+  if (port && nodeEl && !connectFrom) {
+    e.preventDefault();
+    drag = { type: "link", from: nodeEl.dataset.id, pid: e.pointerId, sx: e.clientX, sy: e.clientY, moved: false };
+    capture(e); return;
+  }
+  if (nodeEl) {
+    const id = nodeEl.dataset.id;
+    if (!connectFrom && e.target.closest("textarea, button")) { select(id); return; }
+    e.preventDefault();
+    const ae = document.activeElement; if (ae && ae.tagName === "TEXTAREA") ae.blur();
+    nodeEl.focus({ preventScroll: true });
+    const n = byId(id), group = n.t === "j" ? ownBranch(id).map(byId) : [], lab = e.target.closest("label");
+    drag = { type: "node", id, pid: e.pointerId, sx: e.clientX, sy: e.clientY, moved: false, labelFor: lab ? lab.htmlFor : null, orig: [n].concat(group).map(m => ({ m, x: m.x, y: m.y })) };
+    capture(e); return;
+  }
+  const hit = e.target.closest(".hit");
+  if (hit && !connectFrom) { sel = null; for (const d of els.values()) d.classList.remove("sel"); selLink = hit.dataset.k; drawLinks(); placeOverlay(); return; }
+  e.preventDefault();
+  const ae = document.activeElement; if (ae && ae.tagName === "TEXTAREA") ae.blur();
+  drag = { type: "pan", pid: e.pointerId, sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y, moved: false };
+  stage.classList.add("panning"); capture(e);
+});
+stage.addEventListener("pointermove", e => {
+  if (pts.has(e.pointerId)) pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (!drag) return;
+  if (drag.type === "pinch") { pinchMove(); return; }
+  if (e.pointerId !== drag.pid) return;
+  const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+  if (!drag.moved) {
+    if (Math.hypot(dx, dy) < 5) return;
+    drag.moved = true;
+    if (drag.type === "node") { els.get(drag.id).classList.add("dragging"); placeOverlay(); }
+    if (drag.type === "link") stage.classList.add("linking");
+  }
+  if (drag.type === "pan") { view.x = drag.vx + dx; view.y = drag.vy + dy; applyView(); }
+  else if (drag.type === "node") {
+    for (const o of drag.orig) { o.m.x = Math.round(clamp(o.x + dx / view.k, -5600, 5600)); o.m.y = Math.round(clamp(o.y + dy / view.k, -5600, 5600)); const d = els.get(o.m.id); if (d) place(o.m, d); }
+    drawSoon();
+  } else if (drag.type === "link") {
+    const n = byId(drag.from), p = toWorld(e.clientX, e.clientY);
+    let t = svg.querySelector(".tmp"); if (!t) { t = document.createElementNS(SVGNS, "path"); t.setAttribute("class", "tmp"); svg.appendChild(t); }
+    t.setAttribute("d", curve(nodeBox(n), { x: p.x, y: p.y, w: 0, h: 0 }).d);
+    const over = nodeAt(e.clientX, e.clientY); setDrop(over && over !== drag.from ? over : null);
+  }
+});
+function clearTmp() { const t = svg.querySelector(".tmp"); if (t) t.remove(); stage.classList.remove("linking"); }
+function endPointer(e) {
+  pts.delete(e.pointerId);
+  if (!drag) return;
+  if (drag.type === "pinch") { if (pts.size < 2) { drag = null; placeOverlay(); saveSoon(); } return; }
+  if (e.pointerId !== drag.pid) return;
+  const d = drag; drag = null; stage.classList.remove("panning");
+  const up = e.type === "pointerup";
+  if (d.type === "pan") {
+    if (!d.moved && up) bgTap(e); else saveSoon();
+  } else if (d.type === "node") {
+    const el = els.get(d.id); if (el) el.classList.remove("dragging");
+    if (d.moved) { eatClick = true; commit(); drawLinks(); placeOverlay(); }
+    else if (up && d.labelFor && document.getElementById(d.labelFor)) { select(d.id); document.getElementById(d.labelFor).focus({ preventScroll: true }); } // a click on a label: type in its box
+    else if (up) nodeTap(d.id);
+  } else if (d.type === "link") {
+    clearTmp(); setDrop(null);
+    if (!d.moved) { if (up) { select(d.from); const el = els.get(d.from); kindsMenu(d.from, el && el.querySelector(".port")); } }
+    else if (up) {
+      const target = nodeAt(e.clientX, e.clientY);
+      if (target && target !== d.from) addLink(d.from, target);
+      else if (!target && overStage(e.clientX, e.clientY)) addChild(d.from, "idea", null, toWorld(e.clientX, e.clientY));
+    }
+  }
+  placeOverlay();
+}
+stage.addEventListener("pointerup", endPointer);
+stage.addEventListener("pointercancel", endPointer);
+stage.addEventListener("lostpointercapture", e => { if (drag && drag.pid === e.pointerId && drag.type !== "pinch") endPointer(e); });
+let lastNodeTap = null;
+function nodeTap(id) {
+  if (connectFrom) { const from = connectFrom; endConnect(); if (id !== from) addLink(from, id); select(from); return; }
+  const now = Date.now();
+  if (lastNodeTap && lastNodeTap.id === id && now - lastNodeTap.t < 420) { lastNodeTap = null; focusText(id); return; } // double-click a card: start typing
+  lastNodeTap = { id, t: now };
+  select(id);
+}
+function bgTap(e) {
+  if (connectFrom) { endConnect(); return; }
+  const now = Date.now();
+  if (lastTap && now - lastTap.t < 360 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 24) { lastTap = null; addLoose("idea", null, toWorld(e.clientX, e.clientY)); return; }
+  lastTap = { t: now, x: e.clientX, y: e.clientY };
+  deselect();
+}
+stage.addEventListener("wheel", e => {
+  if (e.target.closest(".check, .menu")) return;
+  e.preventDefault();
+  const r = stage.getBoundingClientRect(), unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? stage.clientHeight : 1;
+  if (e.ctrlKey || e.metaKey) zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * unit * 0.0045));
+  else { view.x -= (e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX) * unit; view.y -= (e.shiftKey && !e.deltaX ? 0 : e.deltaY) * unit; applyView(); saveSoon(); }
+}, { passive: false });
+lx.addEventListener("click", () => { if (selLink) removeLink(selLink); });
+tb.addEventListener("click", e => { const b = e.target.closest("button"); if (b && sel) act(b.dataset.act, sel, b); });
+world.addEventListener("click", e => { const b = e.target.closest("button[data-act]"); if (!b) return; const nd = b.closest(".node"); if (nd) act(b.dataset.act, nd.dataset.id, b); });
+function act(a, id, b) {
+  if (a !== "add") closeMenu();
+  if (a === "photo") addChild(id, "photo");
+  else if (a === "add") kindsMenu(id, b);
+  else if (a === "connect") startConnect(id);
+  else if (a === "del") removeNode(id);
+}
+world.addEventListener("input", e => {
+  const ta = e.target; if (ta.tagName !== "TEXTAREA") return;
+  const n = byId(ta.closest(".node").dataset.id); if (!n) return;
+  n[ta.dataset.f] = ta.value.slice(0, 2000);
+  autosize(ta); decorate(); drawSoon(); saveSoon(); commitSoon();
+});
+world.addEventListener("focusin", e => {
+  const nd = e.target.closest(".node"); if (!nd) return;
+  const n = byId(nd.dataset.id);
+  select(nd.dataset.id);
+  if (e.target.tagName === "TEXTAREA" && readable(n)) return;
+  if (Date.now() - lastDown > 500) ensureVisible(n); // keyboard focus: bring the card into view
+});
+world.addEventListener("focusout", e => { if (e.target.tagName === "TEXTAREA") { clearTimeout(commitT); commit(); } });
+
+// ---------- keyboard ----------
+document.addEventListener("keydown", e => {
+  if (e.isComposing) return;
+  const typing = e.target.closest && e.target.closest("textarea, input, select, [contenteditable]");
+  const mod = e.metaKey || e.ctrlKey;
+  if (e.key === "Escape") {
+    if (!menu.hidden) closeMenu(true); else if (connectFrom) endConnect(); else if (side.classList.contains("open")) openSide(false);
+    else if (typing && stage.contains(e.target)) { const nd = e.target.closest(".node"); e.target.blur(); if (nd) nd.focus({ preventScroll: true }); }
+    else deselect();
+    return;
+  }
+  if (typing || !menu.hidden) return;
+  if (mod && (e.key === "z" || e.key === "Z")) { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
+  if (mod && (e.key === "y" || e.key === "Y")) { e.preventDefault(); redo(); return; }
+  if (mod) return;
+  if ((e.key === "Delete" || e.key === "Backspace") && (selLink || (sel && !FIXED.has(sel)))) { e.preventDefault(); if (selLink) removeLink(selLink); else removeNode(sel); return; }
+  if (e.key === "Enter" && sel && e.target.closest(".node")) { e.preventDefault(); focusText(sel); return; }
+  if (e.target === document.body || stage.contains(e.target)) {
+    if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomBy(1.2); }
+    else if (e.key === "-" || e.key === "_") { e.preventDefault(); zoomBy(1 / 1.2); }
+    else if (e.key === "0") { e.preventDefault(); fit(); }
+  }
+});
+$("#z-in").addEventListener("click", () => zoomBy(1.25));
+$("#z-out").addEventListener("click", () => zoomBy(1 / 1.25));
+$("#z-reset").addEventListener("click", () => zoomBy(1 / view.k));
+$("#z-fit").addEventListener("click", fit);
+$("#z-undo").addEventListener("click", undo);
+$("#z-redo").addEventListener("click", redo);
+
+// ---------- example, start over, files ----------
+const EX = {
+  idea: "Example (a made-up student): my grandmother's kitchen, and the recipes, hands and objects that connect me to my family's past.",
+  root: [["idea", "Ask Mum which dishes she remembers from her own childhood"]],
+  j: [
+    { subj: "My grandmother's hands while she cooks", why: "Without colour, the texture of her skin and the steam become the focus, like an old family photograph.", tech: ["Black and White"],
+      kids: [["photo", "Close-up of her hands kneading dough, soft window light from the side"], ["photo", "Steam rising from the pot, backlit against the dark kitchen"], ["photo", "Her hands next to mine on the chopping board"], ["photo", "The wooden spoon she has used for 30 years"],
+        ["place", "Her kitchen, Sunday 8 to 10 AM, when the window light is soft"], ["people", "Grandma: ask her first, and show her the photos after"], ["artist", "Alfred Stieglitz, Georgia O'Keeffe: Hands (1919)"]] },
+    { subj: "The kitchen seen through an oil-smeared, cracked filter", why: "The distortion feels like a memory that is fading and hard to hold on to.", tech: ["Physical Lens Glitch"],
+      kids: [["photo", "The gas stove through a smeared filter"], ["photo", "Her silhouette at the door, blurred through cling film"], ["photo", "Family photos on the fridge, through cracked plastic"], ["photo", "Rice steam through a scratched filter"],
+        ["props", "An old UV filter, cling film, clear plastic, a drop of cooking oil. Never put oil on the lens itself"], ["artist", "Saul Leiter, photographs through steamed-up and rain-streaked windows (1950s)"]] },
+    { subj: "My face layered over the old family house", why: "Layering puts me and the place in one frame: my present on top of my roots.", tech: ["Multiple Exposure / Double Exposure"],
+      kids: [["photo", "My profile with the front gate of the house"], ["photo", "Grandma's portrait with her garden"], ["photo", "My hands with the rice field behind the house"], ["photo", "Our two faces, one inside the other"],
+        ["idea", "Try in-camera multiple exposure first; layer in Photoshop if my camera can't"], ["artist", "Duane Michals, The Spirit Leaves the Body (1968)"]] },
+    { subj: "My prints cut together with her handwritten recipes", why: "Real paper and handwriting bring her voice into the image; cyanotype prints make it feel aged.", tech: ["Mixed Media: Collage", "Alternative Photography: Cyanotype, etc."],
+      kids: [["photo", "Collage 1: her recipe card with my portrait print"], ["photo", "Collage 2: kitchen photos cut along her handwriting"], ["photo", "Collage 3: a cyanotype of her spoon and chopsticks with recipe text"], ["photo", "Collage 4: three generations of hands, layered paper"],
+        ["props", "My prints, photocopies of her recipe notebook (keep the original safe), glue, cyanotype paper"], ["artist", "Hannah Höch, Cut with the Kitchen Knife (1919 to 1920)"], ["artist", "Anna Atkins, Photographs of British Algae: Cyanotype Impressions (1843)", 1]] }
+  ]
+};
+function buildExample() {
+  const prev = S; S = blank(false); estimating = true;
+  try {
+    byId("root").text = EX.idea;
+    EX.j.forEach((e, i) => {
+      const jn = byId(J[i]); jn.subj = e.subj; jn.why = e.why;
+      const tn = e.tech.map(name => { const t = techByName(name); return t ? attach(jn.id, "tech", { name: t.name, week: t.week }) : null; });
+      e.kids.forEach(k => { const parent = k[2] != null && tn[k[2]] ? tn[k[2]].id : jn.id; attach(parent, k[0], { text: k[1] }); });
+    });
+    EX.root.forEach(k => attach("root", k[0], { text: k[1] }));
+    return S;
+  } finally { estimating = false; S = prev; }
+}
+function importOld(narrow) {
+  let o = null; try { o = JSON.parse(localStorage.getItem(OLD) || "null"); } catch (e) {}
+  if (!o || typeof o !== "object") return null;
+  const js = Array.isArray(o.j) ? o.j.slice(0, 4) : [];
+  if (!str(o.idea).trim() && !js.some(j => j && (j.tech || j.mix || str(j.subject).trim() || str(j.why).trim()))) return null;
+  const prev = S; S = blank(narrow); estimating = true;
+  try {
+    byId("root").text = str(o.idea);
+    js.forEach((j, i) => {
+      if (!j) return;
+      const jn = byId(J[i]); jn.subj = str(j.subject); jn.why = str(j.why);
+      [j.tech, j.mix].forEach(key => { const t = typeof key === "string" && techByKey(key); if (t && !sameTechIn(jn.id, t.name)) attach(jn.id, "tech", { name: t.name, week: t.week }); });
+    });
+    return S;
+  } finally { estimating = false; S = prev; }
+}
+let armed = null, armedT = 0;
+function armed2(key, text) { if (armed === key) { armed = null; return true; } armed = key; clearTimeout(armedT); armedT = setTimeout(() => { armed = null; }, 8000); say(text, true); return false; }
+function replaceWith(st, text) { S = st; sel = null; selLink = null; endConnect(); A = analyze(); renderAll(); commit(); fit(); say(text); }
+$("#b-example").addEventListener("click", () => {
+  if (hasContent() && !armed2("example", "This replaces your map with the example. Press Show an example again to go ahead.")) return;
+  A = analyze(); replaceWith(buildExample(), "Example loaded: a made-up student. Undo brings your own map back.");
+});
+$("#b-clear").addEventListener("click", () => {
+  if (hasContent() && !armed2("clear", "This clears the whole map. Press Start over again to go ahead.")) return;
+  replaceWith(blank(stage.clientWidth < 700), "A fresh map. Undo brings the old one back.");
+});
+function download(blob, name) { const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000); }
+$("#b-save").addEventListener("click", () => {
+  const data = JSON.stringify({ app: "cp-rootmap", asg: ASG, v: 1, savedAt: new Date().toISOString(), nodes: S.nodes, links: S.links }, null, 1);
+  download(new Blob([data], { type: "application/json" }), "root-map-" + ASG + ".json");
+  say("Saved root-map-" + ASG + ".json to your downloads. Use Open file to bring it back on any computer.");
+});
+$("#b-open").addEventListener("click", () => $("#f-open").click());
+$("#f-open").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  if (f.size > 2e6) { say("That file is too big to be a Root Map from this page.", true); return; }
+  const r = new FileReader();
+  r.onload = () => {
+    let o = null; try { o = JSON.parse(r.result); } catch (err) {}
+    if (!o || !Array.isArray(o.nodes) || !o.nodes.some(n => n && n.id === "root")) { say("That file isn't a Root Map saved from this page.", true); return; }
+    replaceWith(clean(o), "Opened " + f.name + ". Undo brings back the map you had before.");
+  };
+  r.onerror = () => say("Couldn't read that file.", true);
+  r.readAsText(f);
+});
+function asText() {
+  const a = analyze(), L = ["A1 Visual Journals: my Root Map", "rễ-root idea: " + (byId("root").text.trim() || "-")];
+  const line = id => { const n = byId(id); if (n.t === "tech") return null; const no = n.t === "photo" && a.photoNo.get(id); return "  " + (no ? "Photo " + no : KINDS[n.t].label) + ": " + ((n.text || "").trim() || "-"); };
+  for (const j of J) {
+    const jn = byId(j), w = a.match[j], ts = a.techs[j];
+    L.push("", "Journal " + jn.n + (w ? " · Week " + w : "") + (ts.length ? " · " + ts.map(t => t.name).join(" + ") : " · no technique yet"));
+    L.push("  What I will photograph: " + (jn.subj.trim() || "-"), "  Why this technique: " + (jn.why.trim() || "-"));
+    const photos = a.branch[j].filter(id => byId(id).t === "photo").sort((x, y) => (a.photoNo.get(x) || 0) - (a.photoNo.get(y) || 0));
+    photos.concat(a.branch[j].filter(id => byId(id).t !== "photo")).forEach(id => { const s = line(id); if (s) L.push(s); });
+  }
+  const around = a.rootSide.filter(id => !a.home.has(id)), loose = a.floating.filter(n => !around.includes(n.id));
+  if (around.length) { L.push("", "Around my rễ-root idea:"); around.forEach(id => { const n = byId(id); L.push(n.t === "tech" ? "  Technique: " + n.name + " (Week " + n.week + ")" : line(id)); }); }
+  if (loose.length) { L.push("", "Not connected yet:"); loose.forEach(n => L.push(n.t === "tech" ? "  Technique: " + n.name + " (Week " + n.week + ")" : line(n.id))); }
+  const rows = (A = a, checks());
+  L.push("", "Plan check: " + rows.filter(r => r[0]).length + " of 6 done." + (rows.every(r => r[0]) ? "" : " Still to do: " + rows.filter(r => !r[0]).map(r => r[1].replace(/ \(.*\)$/, "").toLowerCase()).join("; ") + "."));
+  return L.join("\n");
+}
+$("#b-copy").addEventListener("click", () => {
+  const t = asText();
+  const fallback = () => { const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} ta.remove(); return ok; };
+  const done = ok => say(ok ? "Copied. Paste it into an email, a note or the Miro board." : "Couldn't copy automatically. Try Save as image instead.", !ok);
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => done(true), () => done(fallback()));
+  else done(fallback());
+});
+
+// ---------- save as image: redraws the map on a canvas, in the current Dark or Light look ----------
+function rr(c, x, y, w, h, r) { r = Math.min(r, h / 2, w / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function wrap(c, text, font, maxW) {
+  c.font = font; const out = [];
+  for (const para of String(text).split("\n")) {
+    const words = para.split(/\s+/).filter(Boolean); let line = "";
+    if (!words.length) { out.push(""); continue; }
+    for (let w of words) {
+      while (c.measureText(w).width > maxW && w.length > 1) { let i = w.length - 1; while (i > 1 && c.measureText(w.slice(0, i)).width > maxW) i--; if (line) { out.push(line); line = ""; } out.push(w.slice(0, i)); w = w.slice(i); }
+      const t = line ? line + " " + w : w;
+      if (c.measureText(t).width <= maxW) line = t; else { out.push(line); line = w; }
+    }
+    if (line) out.push(line);
+  }
+  return out;
+}
+function cardsForImage(c, a, T) {
+  const { col, wc, F } = T, L = new Map();
+  const text = (x, y, s, font, color, align) => { c.font = font; c.fillStyle = color; c.textAlign = align || "left"; c.fillText(s, x, y); };
+  for (const n of S.nodes) {
+    if (n.t === "root") {
+      const w = 330, idea = n.text.trim(), ls = idea ? wrap(c, idea, "400 15px " + F.b, w - 44) : ["Your idea goes here"];
+      const h = 16 + 50 + 18 + ls.length * 20 + 14;
+      L.set(n.id, { w, h, draw(x, y) {
+        const g = c.createRadialGradient(x + w / 2, y, 8, x + w / 2, y, w * .9); g.addColorStop(0, col.ra); g.addColorStop(1, col.rb);
+        rr(c, x, y, w, h, 30); c.fillStyle = g; c.fill(); c.lineWidth = 1.5; c.strokeStyle = col.re; c.stroke();
+        c.font = "800 48px " + F.d; const w1 = c.measureText("rễ").width, w2 = c.measureText("-root").width, sx = x + w / 2 - (w1 + w2) / 2;
+        text(sx, y + 58, "rễ", "800 48px " + F.d, col.rs); text(sx + w1, y + 58, "-root", "800 48px " + F.d, col.ri);
+        text(x + w / 2, y + 80, "MY IDEA", "700 10px " + F.m, col.rs, "center");
+        ls.forEach((l, i) => text(x + w / 2, y + 100 + i * 20, l, "400 15px " + F.b, idea ? col.ri : col.rs, "center"));
+      } });
+    } else if (n.t === "j") {
+      const w = 284, P = 14, wk = jWeek(n.id, a), clash = !a.match[n.id] && a.weeks[n.id].length > 0, jc = wk ? wc(wk) : col.line;
+      const sl = n.subj.trim() ? wrap(c, n.subj.trim(), "700 15.5px " + F.b, w - 2 * P) : ["Not written yet"];
+      const yl = n.why.trim() ? wrap(c, n.why.trim(), "400 14px " + F.b, w - 2 * P) : ["Not written yet"];
+      const np = a.photos[n.id].length;
+      const h = 114 + sl.length * 20 + yl.length * 19;
+      L.set(n.id, { w, h, draw(x, y) {
+        rr(c, x, y, w, h, 16); c.fillStyle = col.node; c.fill(); c.lineWidth = 1; c.strokeStyle = col.rule; c.stroke();
+        c.save(); rr(c, x, y, w, h, 16); c.clip(); c.fillStyle = jc; c.fillRect(x, y, w, 5); c.restore();
+        let yy = y + 5 + 12 + 19;
+        text(x + P, yy, "Journal " + n.n, "800 20px " + F.d, col.ink);
+        const bt = clash ? "Week " + wk + " taken" : wk ? "Week " + wk : "No technique";
+        c.font = "700 10.5px " + F.m; const bw = c.measureText(bt).width + 18, bx = x + w - P - bw;
+        rr(c, bx, yy - 15, bw, 20, 10); if (clash) { c.fillStyle = col.dueSoft; c.fill(); c.strokeStyle = col.due; c.stroke(); } else if (wk) { c.fillStyle = jc; c.fill(); } else { c.setLineDash([3, 3]); c.strokeStyle = col.line; c.stroke(); c.setLineDash([]); }
+        text(bx + bw / 2, yy - 1, bt, "700 10.5px " + F.m, clash ? col.due : wk ? col.paper : col.muted, "center");
+        yy += 10 + 12; text(x + P, yy, "WHAT WILL YOU PHOTOGRAPH?", "400 10px " + F.m, col.muted);
+        sl.forEach((l, i) => text(x + P, yy + 18 + i * 20, l, "700 15.5px " + F.b, n.subj.trim() ? col.ink : col.muted));
+        yy += 18 + (sl.length - 1) * 20 + 8 + 14; text(x + P, yy, "WHY THIS TECHNIQUE?", "400 10px " + F.m, col.muted);
+        yl.forEach((l, i) => text(x + P, yy + 17 + i * 19, l, "400 14px " + F.b, n.why.trim() ? col.ink : col.muted));
+        yy += 17 + (yl.length - 1) * 19 + 12;
+        for (let i = 0; i < 4; i++) { rr(c, x + P + i * 17, yy, 12, 12, 3); if (i < np) { c.fillStyle = jc; c.fill(); } c.lineWidth = 1.5; c.strokeStyle = jc; c.stroke(); }
+        text(x + P + 4 * 17 + 4, yy + 10.5, np > 4 ? np + " photo ideas, pick 4" : np + " of 4 photos", "400 12.5px " + F.b, col.muted);
+      } });
+    } else if (n.t === "tech") {
+      const badge = "W" + n.week, ls = wrap(c, n.name, "700 14px " + F.b, 170);
+      c.font = "700 10.5px " + F.m; const bw = c.measureText(badge).width + 14;
+      c.font = "700 14px " + F.b; const tw = Math.max.apply(null, ls.map(l => c.measureText(l).width));
+      const w = Math.ceil(6 + bw + 8 + tw + 15), h = Math.max(36, 14 + ls.length * 17), col2 = wc(n.week);
+      L.set(n.id, { w, h, draw(x, y) {
+        rr(c, x, y, w, h, h / 2); c.fillStyle = col.node; c.fill(); c.globalAlpha = .16; c.fillStyle = col2; c.fill(); c.globalAlpha = 1;
+        c.lineWidth = 2; c.strokeStyle = col2; if (!a.home.has(n.id)) c.setLineDash([5, 4]); c.stroke(); c.setLineDash([]);
+        rr(c, x + 6, y + h / 2 - 9, bw, 18, 9); c.fillStyle = col2; c.fill();
+        text(x + 6 + bw / 2, y + h / 2 + 4, badge, "700 10.5px " + F.m, col.paper, "center");
+        ls.forEach((l, i) => text(x + 6 + bw + 8, y + h / 2 + 5 - (ls.length - 1) * 8.5 + i * 17, l, "700 14px " + F.b, col.ink));
+      } });
+    } else {
+      const w = 224, pad = n.t === "photo" ? 13 : 10, tx = (n.text || "").trim();
+      const ls = tx ? wrap(c, tx, "400 14px " + F.b, w - pad - 10) : ["-"];
+      const no = n.t === "photo" && a.photoNo.get(n.id), home = a.home.get(n.id), jw = home ? jWeek(home, a) : 0;
+      const kc = n.t === "photo" ? (jw ? wc(jw) : col.acc2) : T.kc[n.t];
+      const h = 8 + 13 + 6 + ls.length * 19 + 8;
+      L.set(n.id, { w, h, draw(x, y) {
+        rr(c, x, y, w, h, 12); c.fillStyle = col.node; c.fill(); c.lineWidth = 1; c.strokeStyle = col.rule; c.stroke();
+        if (n.t === "photo") { c.save(); rr(c, x, y, w, h, 12); c.clip(); c.fillStyle = jw ? wc(jw) : col.line; c.fillRect(x, y, 4, h); c.restore(); }
+        text(x + pad, y + 8 + 10, (no ? "PHOTO " + no : KINDS[n.t].label.toUpperCase()), "700 10px " + F.m, kc);
+        ls.forEach((l, i) => text(x + pad, y + 8 + 13 + 6 + 13 + i * 19, l, "400 14px " + F.b, tx ? col.ink : col.muted));
+      } });
+    }
+  }
+  return L;
+}
+function makeImage() {
+  const cs = getComputedStyle(document.documentElement), C = v => cs.getPropertyValue(v).trim() || "#888";
+  const col = { paper: C("--paper"), node: C("--node"), ink: C("--ink"), muted: C("--muted"), rule: C("--rule"), line: C("--line"), accent: C("--accent"), acc2: C("--accent-ink"), due: C("--due"), dueSoft: C("--due-soft"), ra: C("--root-a"), rb: C("--root-b"), ri: C("--root-ink"), rs: C("--root-sub"), re: C("--root-edge") };
+  const wc = w => C("--w" + w);
+  const T = { col, wc, F: { d: '"Syne", "Helvetica Neue", Arial, sans-serif', b: '"Source Sans 3", "Segoe UI", Arial, sans-serif', m: '"Space Mono", Menlo, monospace' }, kc: { idea: col.acc2, place: wc(3), props: wc(4), people: wc(1), artist: wc(5) } };
+  const a = analyze(), cv = document.createElement("canvas"), c = cv.getContext("2d");
+  const L = cardsForImage(c, a, T);
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const n of S.nodes) { const l = L.get(n.id); x0 = Math.min(x0, n.x - l.w / 2); y0 = Math.min(y0, n.y - l.h / 2); x1 = Math.max(x1, n.x + l.w / 2); y1 = Math.max(y1, n.y + l.h / 2); }
+  const pad = 56, W = x1 - x0 + pad * 2, H = y1 - y0 + pad * 2;
+  const s = Math.min(2, Math.sqrt(16e6 / (W * H)), 8000 / W, 8000 / H);
+  cv.width = Math.round(W * s); cv.height = Math.round(H * s);
+  c.scale(s, s); c.translate(pad - x0, pad - y0);
+  c.fillStyle = col.paper; c.fillRect(x0 - pad, y0 - pad, W, H);
+  const box = id => { const n = byId(id), l = L.get(id); return { x: n.x, y: n.y, w: l.w, h: l.h }; };
+  c.lineCap = "round";
+  for (const l of allLinks()) {
+    const na = byId(l.a), nb = byId(l.b); if (!na || !nb) continue;
+    const k = linkKind(na, nb, a), cvv = curve(box(l.a), box(l.b));
+    c.beginPath(); c.moveTo(cvv.a.x, cvv.a.y); c.bezierCurveTo(cvv.c1.x, cvv.c1.y, cvv.c2.x, cvv.c2.y, cvv.b.x, cvv.b.y);
+    c.strokeStyle = k.kind === "trunk" ? col.accent : k.kind === "week" ? wc(k.week) : col.line; c.lineWidth = k.w; c.globalAlpha = l.fixed ? .8 : 1; c.stroke(); c.globalAlpha = 1;
+  }
+  for (const n of S.nodes) { const l = L.get(n.id); l.draw(n.x - l.w / 2, n.y - l.h / 2); }
+  return cv;
+}
+$("#b-png").addEventListener("click", async () => {
+  const fail = () => say("Couldn't make the image in this browser. Try Copy as text.", true);
+  try {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    makeImage().toBlob(b => { if (!b) return fail(); download(b, "root-map-" + ASG + ".png"); say("Saved root-map-" + ASG + ".png to your downloads."); }, "image/png");
+  } catch (err) { fail(); }
+});
+
+// ---------- theme switch (shared with the Assignment Guide) ----------
+(function () {
+  const root = document.documentElement, btns = document.querySelectorAll(".mode button");
+  const show = () => { const m = root.dataset.theme === "light" ? "light" : "dark"; btns.forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m ? "true" : "false")); };
+  btns.forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.m === "light") root.dataset.theme = "light"; else delete root.dataset.theme;
+    try { localStorage.setItem(THEME, b.dataset.m); } catch (e) {}
+    show();
+  }));
+  show();
+})();
+
+// ---------- start ----------
+const topbar = document.querySelector(".topbar");
+const setTb = () => document.documentElement.style.setProperty("--tb", topbar.offsetHeight + "px");
+setTb();
+window.addEventListener("resize", () => { setTb(); placeOverlay(); });
+if (coarse) $("#hint").textContent = "Tap a dashed box to type · Drag to move · Pinch to zoom";
+if (window.matchMedia("(max-width: 860px)").matches) { $("#check").classList.add("closed"); $("#ck-h").setAttribute("aria-expanded", "false"); }
+(function boot() {
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+  const narrow = stage.clientWidth < 700;
+  let needFit = true;
+  if (saved && Array.isArray(saved.nodes)) {
+    S = clean(saved);
+    const v = saved.view;
+    if (v && [v.x, v.y, v.k].every(z => typeof z === "number" && isFinite(z)) && v.k >= KMIN && v.k <= KMAX) { view = { x: v.x, y: v.y, k: v.k }; needFit = false; }
+  } else {
+    const imp = importOld(narrow);
+    if (imp) { S = imp; say("Your answers from the Assignment Guide planner are on the map. Check them, then keep going."); }
+    else S = blank(narrow);
+  }
+  renderAll(); commit();
+  if (needFit) fit(); else applyView();
+  saveNow();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { document.querySelectorAll(".node textarea").forEach(autosize); drawLinks(); placeOverlay(); });
+})();
+window.__rootmap = { state: () => JSON.parse(snap()), analyze, view: () => Object.assign({}, view), asText, image: () => { const c = makeImage(); return { w: c.width, h: c.height, url: c.toDataURL() }; } };
+})();
+</script>
+<script>
+/* Phones: the top menu is a sideways strip, so scroll it to show this page's link. */
+(function () {
+  var n = document.querySelector('.topbar nav'), a = n && n.querySelector('[aria-current]');
+  if (!a) return;
+  function show() { if (n.scrollWidth <= n.clientWidth) return; n.scrollLeft += a.getBoundingClientRect().left - n.getBoundingClientRect().left - (n.clientWidth - a.offsetWidth) / 2; }
+  show(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(show);
+})();
+</script>
+</body>
+</html>

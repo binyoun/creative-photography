@@ -328,6 +328,24 @@
             color: var(--bg);
         }
 
+        /* Extension request form */
+        #extension .ext-wrap { max-width: 640px; }
+        #extension ol { color: var(--muted); padding-left: 1.2rem; }
+        #extension li { margin: 0.3rem 0; }
+        #extension a { color: var(--red-light); }
+        #ext-form { display: grid; gap: 0.9rem; margin: 1.2rem 0; max-width: 520px; }
+        #ext-form label { display: grid; gap: 0.3rem; font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+        #ext-form input, #ext-form select { width: 100%; box-sizing: border-box; min-height: 44px; font: inherit; font-family: var(--f-body); font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 0.55rem 0.8rem; color-scheme: dark; }
+        #ext-form input:focus, #ext-form select:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+        #ext-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+        #ext-form button.btn { cursor: pointer; background: transparent; min-height: 44px; justify-self: start; }
+        #ext-form button.btn:hover:not(:disabled) { background: var(--red); color: var(--bg); }
+        #ext-form button.btn:disabled { opacity: 0.5; cursor: wait; }
+        #ext-msg { min-height: 1.4em; margin: 0; font-weight: 600; }
+        #ext-msg.ok { color: var(--red-light); }
+        #ext-msg.bad { color: #ff8a76; }
+        @media (max-width: 640px) { #ext-form { max-width: none; } }
+
         /* This semester */
         .now {
             margin-top: 1.75rem;
@@ -622,6 +640,7 @@
                 <a href="#experiments" class="nav-btn">Experiments</a>
                 <a href="#project" class="nav-btn">Final Project</a>
                 <a href="https://binyoun.github.io/reroot/" class="nav-btn">rễ-root</a>
+                <a href="#extension" class="nav-btn">Extension</a>
             </nav>
         </div>
     </header>
@@ -978,6 +997,30 @@
                 <li><b>Get permission on campus</b><span>Check the Taking Photos on Campus page on Canvas before you shoot around RMIT.</span></li>
                 <li><b>Canvas wins</b><span>If anything here differs from Canvas, Canvas is correct. Feedback comes back within two weeks of each due date.</span></li>
             </ul>
+        </section>
+        <section id="extension">
+            <span class="label">Need more time?</span>
+            <h2>Ask for an extension</h2>
+            <div class="ext-wrap">
+                <p id="ext-lede" style="color:var(--muted)">Short extensions are up to 7 calendar days. Requests close one working day before the due date, at the same time of day. After that, only Special Consideration is possible.</p>
+                <ol>
+                    <li>Fill out the official <a href="https://www.rmit.edu.au/content/dam/rmit/au/en/students/documents/my-course/assessment-results/application-extension.pdf" target="_blank" rel="noopener">Extension Form</a> (PDF) and save it.</li>
+                    <li>Put the PDF in your own OneDrive or Google Drive and copy its share link ("anyone with the link can view").</li>
+                    <li>Fill in the boxes below. Nothing is uploaded here, only the link.</li>
+                </ol>
+                <form id="ext-form" novalidate hidden>
+                    <label>Full name<input name="name" required autocomplete="name" maxlength="80"></label>
+                    <label>Student number<input name="studentId" required placeholder="s1234567" maxlength="8" autocomplete="off"></label>
+                    <label>Assignment<select name="assignment" required></select></label>
+                    <label>New date you are asking for<input name="requestedDate" type="date" required></label>
+                    <label>Link to your Extension Form PDF<input name="pdfLink" type="url" required placeholder="https://..." maxlength="500"></label>
+                    <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <p id="ext-msg" role="status"></p>
+                    <button class="btn primary" type="submit" id="ext-go">Send request</button>
+                </form>
+                <p id="ext-closed" hidden style="color:var(--muted)">Requests are closed for every assignment. If you have serious circumstances, apply for <a href="https://www.rmit.edu.vn/students/my-studies/assessment-and-results/extensions-and-special-consideration/special-consideration" target="_blank" rel="noopener">Special Consideration</a>.</p>
+                <p style="color:var(--dim);font-size:0.95rem">You will get a reply at your RMIT student email. Already late? Submit as soon as you can. For serious circumstances, apply for <a href="https://www.rmit.edu.vn/students/my-studies/assessment-and-results/extensions-and-special-consideration/special-consideration" target="_blank" rel="noopener">Special Consideration</a>.</p>
+            </div>
         </section>
     </main>
 
@@ -1412,6 +1455,53 @@
             window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size, 200); });
         })();
 
+    </script>
+    <script>
+    // Extension request form (same Sheet and rules as Photography 101: up to 7 days, closes one working day before the due time)
+    (() => {
+        const EXT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxhwFbECUM50IeSvIiENQY62JGzN8pPHcujai-J5TmqboLDKapIn5Se4jK5eddeOYOiBw/exec";
+        const COURSE = "Creative Photography";
+        const DUE = [
+            { id: "A1", name: "Visual Journals", due: "2026-12-04T22:00:00+07:00" },
+            { id: "A2", name: "Final Project", due: "2027-01-15T22:00:00+07:00" },
+            { id: "A3", name: "Final Project Documentation", due: "2027-01-15T22:00:00+07:00" },
+        ];
+        const form = document.getElementById("ext-form"), msg = document.getElementById("ext-msg"), closed = document.getElementById("ext-closed");
+        if (!form) return;
+        const TZ = "Asia/Ho_Chi_Minh", DAY = 86400000;
+        const wd = (t) => new Date(t).toLocaleDateString("en-US", { timeZone: TZ, weekday: "short" });
+        // Cutoff: same clock time one working day earlier (weekends skipped).
+        const cutoff = (iso) => { let t = Date.parse(iso) - DAY; while (["Sat", "Sun"].includes(wd(t))) t -= DAY; return t; };
+        const ymd = (t) => new Date(t).toLocaleDateString("en-CA", { timeZone: TZ });
+        const open = DUE.filter((a) => Date.now() < cutoff(a.due));
+        if (!open.length) { closed.hidden = false; return; }
+        form.hidden = false;
+        const sel = form.assignment, date = form.requestedDate;
+        const when = (a) => new Date(cutoff(a.due)).toLocaleString("en-GB", { timeZone: TZ, weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false });
+        sel.innerHTML = open.map((a) => `<option value="${a.id}">${a.id} ${a.name} (requests close ${when(a)})</option>`).join("");
+        const limits = () => { const a = open.find((x) => x.id === sel.value); const due = Date.parse(a.due); date.min = ymd(due + DAY); date.max = ymd(due + 7 * DAY); };
+        sel.addEventListener("change", limits); limits();
+        const say = (t, c) => { msg.textContent = t; msg.className = c || ""; };
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const f = Object.fromEntries(new FormData(form));
+            f.studentId = f.studentId.trim().toLowerCase(); f.name = f.name.trim(); f.pdfLink = f.pdfLink.trim();
+            if (!f.name) return say("Please add your full name.", "bad");
+            if (!/^s\d{7}$/.test(f.studentId)) return say("Student number looks like s1234567.", "bad");
+            if (!/^https:\/\//i.test(f.pdfLink)) return say("Paste the https share link to your PDF.", "bad");
+            if (!f.requestedDate || f.requestedDate < date.min || f.requestedDate > date.max) return say("Pick a date within 7 days after the due date.", "bad");
+            const a = open.find((x) => x.id === f.assignment);
+            if (Date.now() >= cutoff(a.due)) return say("Requests for this assignment have just closed. See Special Consideration.", "bad");
+            const go = document.getElementById("ext-go"); go.disabled = true; say("Sending...");
+            try {
+                const r = await fetch(EXT_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "submit", course: COURSE, name: f.name, studentId: f.studentId, assignment: a.id, assignmentName: a.name, dueAt: a.due, requestedDate: f.requestedDate, pdfLink: f.pdfLink, website: f.website }) });
+                const j = await r.json();
+                if (!j.ok) throw new Error(j.error || "failed");
+                form.reset(); limits(); say("Sent. Bin will reply to your RMIT student email.", "ok");
+            } catch (err) { say("That did not go through (" + (err.message || "error") + "). Please email bin.youn@rmit.edu.vn instead.", "bad"); }
+            go.disabled = false;
+        });
+    })();
     </script>
 </body>
 </html>

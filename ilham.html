@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Creative Photography field notes: two exhibitions at ILHAM Gallery, Kuala Lumpur, December 2026. Works rooted in place, culture and history, read through a photographer's eye.">
+<link rel="icon" type="image/png" href="favicon.png">
+<title>ILHAM Field Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Barlow+Condensed:wght@700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Syne:wght@800&display=swap">
+<style>
+:root {
+  --paper: #f4f1ea; --sheet: #fbfaf6; --ink: #1d1b18; --muted: #5f5a52; --rule: #ddd6c8;
+  --l5: #c8cb3d; --l5-ink: #1f2a12; --teal: #1f4f50; --clay: #a4532a;
+  --l3: #16110e; --l3-ink: #f2e9df; --ember: #e2662c;
+  --f-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --f-body: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #141311; --sheet: #1c1a17; --ink: #ece6dc; --muted: #a59d90; --rule: #34302a; --clay: #e08a5c; --teal: #6fb3b0; color-scheme: dark; } }
+:root[data-theme="dark"] { --paper: #141311; --sheet: #1c1a17; --ink: #ece6dc; --muted: #a59d90; --rule: #34302a; --clay: #e08a5c; --teal: #6fb3b0; color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.6; }
+a { color: inherit; }
+.gut { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* hero */
+.hero { max-width: 1200px; margin: 0 auto; padding-block: 40px 48px; display: grid; gap: 28px; }
+.hero .kicker { font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.hero h1 { font-family: var(--f-display); font-weight: 600; font-size: clamp(44px, 9vw, 104px); line-height: .92; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+.hero h1 em { font-style: italic; font-weight: 400; color: var(--clay); }
+.hero .lede { font-size: clamp(18px, 2.2vw, 21px); max-width: 60ch; margin: 0; }
+.mosaic { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 170px 170px; gap: 6px; }
+.mosaic a { overflow: hidden; border-radius: 4px; display: block; }
+.mosaic a:first-child { grid-row: span 2; }
+.mosaic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 640px) { .mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: 210px 130px; } .mosaic a:first-child { grid-column: span 2; grid-row: auto; } .mosaic a:nth-child(n+4) { display: none; } }
+.jump { display: flex; flex-wrap: wrap; gap: 10px; }
+.jump a { text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--rule); background: var(--sheet); }
+.jump a.j5 { background: var(--l5); color: var(--l5-ink); border-color: transparent; }
+.jump a.j3 { background: var(--l3); color: var(--l3-ink); border-color: transparent; }
+.jump span { font-size: 14px; color: var(--muted); align-self: center; }
+
+/* show band */
+.band { color: var(--band-ink); background: var(--band); }
+.l5 { --band: var(--l5); --band-ink: var(--l5-ink); --acc: var(--teal); }
+.l3 { --band: var(--l3); --band-ink: var(--l3-ink); --acc: var(--ember); }
+.band-in { max-width: 1200px; margin: 0 auto; padding: 56px max(16px, env(safe-area-inset-left, 0px)) 48px; display: grid; gap: 16px; }
+.floor { font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin: 0; opacity: .8; }
+.band h2 { font-family: var(--f-display); font-weight: 600; font-size: clamp(36px, 6.5vw, 72px); line-height: .98; letter-spacing: -.015em; margin: 0; max-width: 18ch; text-wrap: balance; }
+.l5 .band h2 { font-family: "Barlow Condensed", var(--f-body); font-weight: 700; letter-spacing: 0; text-transform: lowercase; max-width: 14ch; }
+.cur { margin: 0; font-size: 15px; opacity: .85; }
+.intro { margin: 0; max-width: 68ch; font-size: 18px; }
+.route { display: grid; gap: 8px; margin-top: 6px; }
+.route-h { margin: 0; font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+.route ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; row-gap: 10px; }
+.route li { position: relative; font-weight: 600; font-size: 15px; padding: 0 22px 0 16px; }
+.route li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.route li:not(:last-child)::after { content: ""; position: absolute; right: 6px; top: calc(.55em + 3px); width: 10px; border-top: 1.5px dashed currentColor; opacity: .6; }
+.band .deep a { color: inherit; }
+
+.inner { max-width: 1200px; margin: 0 auto; padding: 36px max(16px, env(safe-area-inset-left, 0px)) 72px; display: grid; gap: 28px; }
+.lens { margin: 0; max-width: 76ch; font-size: 17px; border-left: 4px solid var(--acc); padding: 4px 0 4px 16px; }
+.lens b, .try b { display: block; font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--acc); margin-bottom: 2px; }
+
+/* work */
+.work { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px 40px; padding: 36px 0 8px; border-top: 1px solid var(--rule); align-items: start; }
+.work:nth-of-type(even) .text { order: 2; }
+.work.nomedia { grid-template-columns: minmax(0, 1fr); }
+.work.nomedia .text { max-width: 760px; }
+@media (max-width: 860px) { .work { grid-template-columns: minmax(0, 1fr); } .work:nth-of-type(even) .text { order: 0; } }
+.text { display: grid; gap: 10px; align-content: start; min-width: 0; }
+@media (min-width: 861px) { .text { position: sticky; top: 72px; } }
+.no { font-family: var(--f-mono); font-size: 13px; color: var(--acc); font-weight: 600; }
+.work h3 { font-family: var(--f-display); font-weight: 600; font-size: clamp(24px, 3vw, 32px); line-height: 1.1; margin: 0; text-wrap: balance; }
+.work h3 .yr { font-weight: 400; color: var(--muted); }
+.who { margin: 0; font-weight: 700; font-size: 17px; }
+.who span { font-weight: 400; color: var(--muted); font-size: 15px; }
+.medium { margin: 0; font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.roots { margin: 6px 0 2px; padding: 14px 16px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; display: grid; gap: 8px; position: relative; }
+.roots::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; background: var(--acc); border-radius: 0 3px 3px 0; }
+.roots-h { margin: 0; font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--acc); font-weight: 600; }
+.roots div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; }
+.roots dt { font-family: var(--f-mono); font-size: 12px; color: var(--muted); padding-top: 2px; }
+.roots dd { margin: 0; font-size: 15.5px; line-height: 1.45; }
+.body { margin: 0; }
+.try { margin: 0; padding: 10px 14px; background: color-mix(in srgb, var(--acc) 10%, transparent); border-radius: 6px; font-size: 15.5px; }
+.try a { color: var(--acc); font-weight: 600; }
+.deep { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 15px; }
+.deep span { font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.band .deep span { color: inherit; opacity: .75; }
+.deep a { font-weight: 600; text-decoration: none; border-bottom: 1.5px solid currentColor; color: var(--acc); }
+.deep a::after { content: " \2197"; font-size: .85em; }
+
+/* media */
+.media { display: grid; gap: 8px; min-width: 0; }
+.m { display: block; margin: 0; overflow: hidden; border-radius: 4px; background: #000; }
+.media > .m img, .media > .m video { width: 100%; max-height: 640px; object-fit: contain; display: block; background: #000; }
+.media > a.m img { object-fit: cover; aspect-ratio: 4 / 3; }
+.rest { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.rest .m img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.rest .m video { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; background: #000; }
+a.m img { transition: transform .3s; }
+a.m:hover img { transform: scale(1.03); }
+.v figcaption { font-family: var(--f-mono); font-size: 11.5px; color: #c9c2b6; background: #000; padding: 5px 8px; }
+
+/* more */
+.more { display: grid; gap: 16px; border-top: 1px solid var(--rule); padding-top: 32px; }
+.more-h { font-family: var(--f-display); font-weight: 600; font-size: 28px; margin: 0; }
+.minis { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.mini { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 16px; display: grid; gap: 8px; align-content: start; }
+.mini h4 { margin: 0; font-size: 18px; }
+.mini .t { margin: 0; font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.mini p { margin: 0; font-size: 15.5px; }
+.mm { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; }
+.mm .m img, .mm .m video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.mm .v video { object-fit: contain; }
+
+.further { background: var(--sheet); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.further-in { max-width: 1200px; margin: 0 auto; padding-block: 48px 52px; display: grid; gap: 16px; --acc: var(--clay); }
+.further .kicker { font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.further h2 { font-family: var(--f-display); font-weight: 600; font-size: clamp(34px, 6vw, 60px); line-height: 1; margin: 0; }
+.intro2 { margin: 0; max-width: 70ch; font-size: 18px; }
+.further .roots, .further .try { max-width: 820px; }
+.further .roots { background: var(--paper); }
+.further .roots div { grid-template-columns: 110px minmax(0, 1fr); }
+/* closing */
+.close { max-width: 1200px; margin: 0 auto; padding-block: 56px 64px; display: grid; gap: 18px; }
+.close h2 { font-family: var(--f-display); font-weight: 600; font-size: clamp(30px, 5vw, 48px); margin: 0; line-height: 1.05; }
+.close ol { margin: 0; padding-left: 22px; display: grid; gap: 10px; max-width: 76ch; }
+.close a { color: var(--clay); font-weight: 600; }
+.foot { font-size: 13.5px; color: var(--muted); margin: 0; max-width: 90ch; }
+
+dialog { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; }
+dialog::backdrop { background: rgba(0,0,0,.88); }
+dialog img { max-width: 96vw; max-height: 90vh; display: block; border-radius: 4px; }
+dialog button { position: fixed; top: 12px; right: 16px; font: 600 15px var(--f-body); background: #fff; color: #111; border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+
+.topbar { position: sticky; top: 0; z-index: 20; background: rgba(10, 15, 12, .94); backdrop-filter: blur(10px); border-bottom: 1px solid #1f2b24; }
+.topbar-inner { max-width: 1200px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 18px; }
+.topbar .logo { font-family: "Syne", "Helvetica Neue", Arial, sans-serif; font-weight: 800; font-size: 1.15rem; text-decoration: none; color: #e8efe9; white-space: nowrap; }
+.topbar .logo span { color: #5aad72; }
+.topbar nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.topbar nav a { text-decoration: none; font-weight: 600; font-size: .92rem; color: #b9c4bc; padding: 6px 11px; border-radius: 999px; white-space: nowrap; }
+.topbar nav a:hover { background: #13201a; color: #fff; }
+@media (max-width: 640px) { .topbar .logo { display: none; } .topbar nav { margin-left: 0; } }
+.site-foot { background: #0a0f0c; color: #8b958e; text-align: center; padding: 2.75rem 16px 3.25rem; font-size: .9rem; line-height: 1.8; border-top: 1px solid #1f2b24; }
+.site-foot .school { color: #9aa39c; letter-spacing: 2px; text-transform: uppercase; font-size: .8rem; }
+.site-foot .university { color: #e8efe9; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+.site-foot .copyright { margin-top: .9rem; font-size: .88rem; }
+.site-foot .disclaimer { max-width: 40rem; margin: 10px auto 0; font-size: .82rem; line-height: 1.5; color: #7f8a82; }
+.site-foot a { color: #7dd99b; text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { a.m img { transition: none; } }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><a class="logo" href="./">Creative <span>Photography</span></a><nav aria-label="Creative Photography"><a href="./">Hub</a><a href="./#project">Final project</a><a href="assignments.html">Assignment guide</a><a href="#until-today">Level 5</a><a href="#hsu">Level 3</a><a href="#families">FOMU</a><a href="https://rmit.instructure.com/courses/174747" target="_blank" rel="noopener">Canvas</a></nav></div></div>
+
+<header class="hero gut">
+  <p class="kicker">Field notes · ILHAM Gallery, Kuala Lumpur · seen 20 Dec 2026</p>
+  <h1>Two shows at ILHAM, <em>rooted</em></h1>
+  <p class="lede">Neither of these is a photography show, yet photographs are everywhere in them. Every work grows from a specific place, a culture and a history: a village in Nepal, a timber factory in Ipoh, a church buried in Taiwan, a river on the Thai border. As you edit your final project, look at how each artist lets those roots decide what the image is made of and where it lives.</p>
+  <div class="mosaic"><a class="m" href="ilham/6518.jpg"><img src="ilham/6518.jpg" alt="Early 1900s portraits of Gurkha soldiers"></a><a class="m" href="ilham/6500.jpg"><img src="ilham/6500.jpg" alt="Cyanotypes on a wall of Gurkha tombstones"></a><a class="m" href="ilham/6574.jpg"><img src="ilham/6574.jpg" alt="Mithila paintings on a teal wall"></a><a class="m" href="ilham/6483v.jpg"><img src="ilham/6483v.jpg" alt="Three-channel video glowing red"></a><a class="m" href="ilham/6556.jpg"><img src="ilham/6556.jpg" alt="Sanded photographs in woven frames"></a></div>
+  <div class="jump"><a class="j5" href="#until-today">Level 5 · until today to enjoy this land</a><a class="j3" href="#hsu">Level 3 · Chia-Wei Hsu</a><span>Free entry · <a href="https://ilhamgallery.com/" target="_blank" rel="noopener" style="border:0;padding:0;background:none">ilhamgallery.com</a></span></div>
+</header>
+
+  <section class="show l5" id="until-today">
+    <div class="band"><div class="band-in">
+      <p class="floor">Level 5 · 13 Dec 2026 to 9 May 2027</p>
+      <h2>until today to enjoy this land</h2>
+      <p class="cur">Curated by Hit Man Gurung, Priyankar Bahadur Chand and Sheelasha Rajbhandari, with Kalā Kulo (Nepal)</p>
+      <p class="intro">About two hundred years of migration out of Nepal, from Gurkha soldiers in the British army to security guards in Malaysia and construction workers in the Gulf. The title comes from a line in Indra Bahadur Rai's story <i>The Long March Out of Burma</i>. More than twenty artists from Nepal, Malaysia, Singapore, Indonesia and the UK keep their work close to where it grew: family albums, village crafts, songs, rituals, the textiles people carry home. They turn the camera towards those usually left out: the women who stay, the families who wait, and the workers who photograph themselves.</p>
+      <div class="route"><p class="route-h">Where these works are rooted</p><ol><li>Kathmandu</li><li>Lamjung</li><li>Okhaldhunga</li><li>Jumla</li><li>Janakpur</li><li>Ipoh</li><li>Kuala Lumpur</li><li>Singapore</li><li>Hong Kong</li><li>Doha</li><li>Al-Qassim</li><li>Berlin</li><li>London</li></ol></div>
+      <p class="deep"><span>Deep dive</span><a href="https://ilhamgallery.com/exhibitions/until-today/" target="_blank" rel="noopener">ILHAM exhibition page</a><a href="https://4a.com.au/creatives/kala-kulo" target="_blank" rel="noopener">Kalā Kulo</a></p>
+    </div></div>
+    <div class="inner">
+      <p class="lens"><b>Photography lens</b>Count how many ways a photograph appears here: glass-plate negatives, family albums, phone snapshots, cyanotypes, embroidered prints, sanded prints, woodcuts made from photos. Who held the camera each time, and what culture does the material come from?</p>
+      
+    <article class="work">
+      <div class="text">
+        <span class="no">01</span>
+        <h3>Untitled (photographs of soldiers from Nepal)<span class="yr">, early 1900s</span></h3>
+        <p class="who">Dirgha Man Chitrakar <span>1877 to 1951, Kathmandu</span></p>
+        <p class="medium">Digital prints from scanned glass-plate negatives</p>
+        <dl class="roots"><p class="roots-h">Rooted in</p><div><dt>Place</dt><dd>Kathmandu, inside the Rana court</dd></div><div><dt>History</dt><dd>Gurkha recruitment after the Anglo-Nepal War (1814 to 1816) became a diplomatic currency for Rana rulers</dd></div><div><dt>Tradition</dt><dd>&quot;Chitrakar&quot; means image maker: a Newa lineage of painters and mask makers who turned to the camera</dd></div></dl>
+        <p class="body">When cameras belonged only to the elite, Chitrakar&#x27;s court work gave him access few others had. From about 5,000 images, these are some of the earliest pictures of Gurkha soldiers made by a Nepali photographer, staged in rows like official portraits.</p>
+        <p class="try"><b>Try this</b>Compare these group portraits with the family snapshots further along the wall. Same subject, completely different authority. Which voice does your project use?</p>
+        <p class="deep"><span>Deep dive</span><a href="https://eap.bl.uk/collection/EAP838-1" target="_blank" rel="noopener">The Chitrakar glass-plate archive, British Library</a></p>
+      </div>
+      <div class="media"><a class="m" href="ilham/6518.jpg"><img src="ilham/6518.jpg" alt="Two framed black and white group portraits of Gurkha soldiers on a green wall" loading="lazy"></a><div class="rest"><a class="m" href="ilham/6519.jpg"><img src="ilham/6519.jpg" alt="Five framed early 1900s photographs of soldiers and parades" loading="lazy"></a></div></div>
+    </article>
+    <article class="work">
+      <div class="text">
+        <span class="no">02</span>
+        <h3>Singapore Gurkha Photography Museum<span class="yr">, 1950 to present</span></h3>
+        <p class="who">Zakaria Zainal <span>b. 1985, Singapore</span></p>
+        <p class="medium">Family photo archive, scanned and shared online</p>
+        <dl class="roots"><p class="roots-h">Rooted in</p><div><dt>Place</dt><dd>Mount Vernon Camp, the Gurkha Cantonment in Singapore</dd></div><div><dt>History</dt><dd>The Gurkha Contingent was formed in 1949; families must return to Nepal when service ends</dd></div><div><dt>Material</dt><dd>Personal albums passed from one retired Gurkha to another</dd></div></dl>
+        <p class="body">Official images show Gurkhas as &quot;stern, steely and singular&quot;. Zainal worked with Gurkha families to gather their own pictures instead: guitars at Pasir Ris Park, birthdays, barracks life. It is a people&#x27;s museum of a community that is &quot;visibly invisible&quot;.</p>
+        <p class="try"><b>Try this</b>An archive can be your project. Could you collect, sequence and caption other people's photographs about your topic, and add your own?</p>
+        <p class="deep"><span>Deep dive</span><a href="https://www.zakariazainalphoto.com/gurkha-photo-museum" target="_blank" rel="noopener">Zakaria Zainal: Gurkha Photo Museum</a><a href="https://sipf.sg/singapore-gurkha-photography-museum/" target="_blank" rel="noopener">The museum at SIPF 2016</a></p>
+      </div>
+      <div class="media"><a class="m" href="ilham/6531.jpg"><img src="ilham/6531.jpg" alt="A 1978 colour snapshot of young Gurkha men with guitars, mounted with a caption" loading="lazy"></a><div class="rest"><figure class="m v"><video controls playsinline preload="none" poster="ilham/video/6530.jpg"><source src="ilham/video/6530.mp4" type="video/mp4"></video><figcaption>Video · the archive table</figcaption></figure></div></div>
+    </article>
+    <article class="work">
+      <div class="text">
+        <span class="no">03</span>
+        <h3>Chalis Katesi Ramaula<span class="yr">, 2005 to 2021</span></h3>
+        <p class="who">Nagendra Gurung <span>b. 1995, works in Al-Qassim</span></p>
+        <p class="medium">Phone photographs</p>
+        <dl class="roots"><p class="roots-h">Rooted in</p><div><dt>Place</dt><dd>Worksites and labour camps in Dubai and Al-Qassim, Saudi Arabia</dd></div><div><dt>History</dt><dd>Two decades of Nepali &quot;guest workers&quot; building the Gulf</dd></div><div><dt>Culture</dt><dd>The title quotes the Nepali folk-pop song &quot;Saili&quot;: we will enjoy life after forty</dd></div></dl>
+        <p class="body">Sixteen years of pictures from a bulldozer operator&#x27;s life: worksites, rooms and colleagues, catalogued with a strong eye for pattern and form. Taking a photo on a break becomes a small act of resistance.</p>
+        <p class="try"><b>Try this</b>Hundreds of small prints read as one work. A grid tells a different story from 20 large prints. Test your own edit both ways.</p>
+        
+      </div>
+      <div class="media"><a class="m" href="ilham/6532.jpg"><img src="ilham/6532.jpg" alt="A long horizontal band of many small photographs on a beige wall" loading="lazy"></a></div>
+    </article>
+    <article class="work">
+      <div class="text">
+        <span class="no">04</span>
+        <h3>A Map of Faded Dreams<span class="yr">, 2024 to 2025</span></h3>
+        <p class="who">Hit Man Gurung <span>b. 1986, Kathmandu</span></p>
+        <p class="medium">Cyanotype, screen and digital prints, embroidered batiks, audiovisuals, digital collage</p>
+        <dl class="roots"><p class="roots-h">Rooted in</p><div><dt>Place</dt><dd>Lamjung and Kathmandu, Malaya, the Qatari desert</dd></div><div><dt>History</dt><dd>Gurkha regiments, a decade of Maoist revolution, and global labour migration</dd></div><div><dt>Material</dt><dd>Malayan batik a soldier brought home, family archives, Gurkha tombstones from around the world</dd></div></dl>
+        <p class="body">Cyanotypes and family photos sit on a wall of Gurkha tombstones: batik for a mother and sisters, a worker in Qatar dreaming of wild bayberries, the artist&#x27;s own herding ancestry. The blue of the cyanotype makes every photo look like a memory.</p>
+        <p class="try"><b>Try this</b>Make a cyanotype in the browser with the <a href="https://binyoun.github.io/alt-lab/" target="_blank" rel="noopener">Alternative Process Lab</a>. What changes when your digital photo becomes a blue print?</p>
+        <p class="deep"><span>Deep dive</span><a href="https://artasiapacific.com/ideas/to-be-wise-and-helpful-interview-with-hit-man-gurung-and-sheelasha-rajbhandari" target="_blank" rel="noopener">Interview with Hit Man Gurung and Sheelasha Rajbhandari</a></p>
+      </div>
+      <div class="media"><a class="m" href="ilham/6500.jpg"><img src="ilham/6500.jpg" alt="Cyanotypes and a video screen on a dark tiled wall above a row of batik textiles" loading="lazy"></a><div class="rest"><figure class="m v"><video controls playsinline preload="none" poster="ilham/video/6513.jpg"><source src="ilham/video/6513.mp4" type="video/mp4"></video><figcaption>Video · walking the tombstone wall</figcaption></figure><a class="m" href="ilham/6502.jpg"><img src="ilham/6502.jpg" alt="Blue cyanotype prints on the tombstone wall" loading="lazy"></a><a class="m" href="ilham/6526.jpg"><img src="ilham/6526.jpg" alt="Sepia and cyanotype prints of mountains and soldiers" loading="lazy"></a><a class="m" href="ilham/6527.jpg"><img src="ilham/6527.jpg" alt="Archival portraits and documents layered on the wall" loading="lazy"></a></div></div>
+    </article>
+    <article class="work">
+      <div class="text">
+        <span class="no">05</span>
+        <h3>Gurkha Women: an echo in the story<span class="yr">, 2024</span></h3>
+        <p class="who">Suzana Shrish <span>b. 1994, Kathmandu</span></p>
+        <p class="medium">Photographs, crochet textiles, repurposed fabrics</p>
+        <dl class="roots"><p class="roots-h">Rooted in</p><div><dt>Place</dt><dd>Gurkha villages across Nepal, visited one by one</dd></div><div><dt>History</dt><dd>The wives who waited, raised children and ran households, missing from military records</dd></div><div><dt>Tradition</dt><dd>Crochet, jale rumal handkerchiefs and neck scarves made in the 1970s and 80s, batik and tartan</dd></div></dl>
+        <p class="body">Instead of faces, Shrish puts the women&#x27;s hands at the centre of the frame, held still in front of the fabrics they wore. Beside them hang the bags and lace the women made, once used to carry letters from husbands abroad.</p>
+        <p class="try"><b>Try this</b>A portrait does not need a face. Which detail of your subject (hands, objects, clothes) carries the story?</p>
+        <p class="deep"><span>Deep dive</span><a href="https://kathmandupost.com/art-culture/2024/03/11/shining-a-spotlight-on-the-forgotten-gurkha-women" target="_blank" rel="noopener">Kathmandu Post on the Gurkha Women project</a></p>
+      </div>
+      <div class="media"><a class="m" href="ilham/6521.jpg"><img src="ilham/6521.jpg" alt="Photographs of older women&#x27;s hands beside a crochet cloth and a beaded bag" loading="lazy"></a><div class="rest"><figure class="m v"><video controls playsinline preload="none" poster="ilham/video/6522.jpg"><source src="ilham/video/6522.mp4" type="video/mp4"></video><figcaption>Video · photographs and textiles</figcaption></figure></div></div>
+    </article>
+    <article class="work">
+      <div class="text">
+        <span class="no">06</span>
+        <h3>Abraded Photographs of Rest<span class="yr">, 2026</span></h3>
+        <p class="who">Nasrikah and Okui Lala <span>with PERTIMIG, Kuala Lumpur</span></p>
+        <p class="medium">Photographs, sandpaper, sponge, frames woven from food packaging</p>
+        <dl class="roots"><p class="roots-h">Rooted in</p><div><dt>Place</dt><dd>Kuala Lumpur homes where Indonesian domestic workers live in</dd></div><div><dt>History</dt><dd>The #24HoursWeeklyDayOff campaign for one day of rest a week</dd></div><div><dt>Tradition</dt><dd>Kerokan, scraping the skin to ease tiredness</dd></div></dl>
+        <p class="body">The artists staged resting poses for absent workers, then scrubbed the prints so the bodies are half there, half gone. The frames are woven from instant-drink packets by the workers on their days off.</p>
+        <p class="try"><b>Try this</b>A print is a surface you can act on. Scratching, sanding or stitching can say what the image alone cannot. Think back to Experiment 5, Beyond the Medium.</p>
+        <p class="deep"><span>Deep dive</span><a href="https://cargocollective.com/okuilala" target="_blank" rel="noopener">Okui Lala</a></p>
+      </div>
+      <div class="media"><a class="m" href="ilham/6556.jpg"><img src="ilham/6556.jpg" alt="Small sanded photographs in colourful woven frames on a teal wall" loading="lazy"></a><div class="rest"><a class="m" href="ilham/6557.jpg"><img src="ilham/6557.jpg" alt="Close view of abraded photographs in woven frames" loading="lazy"></a><a class="m" href="ilham/6559.jpg"><img src="ilham/6559.jpg" alt="A large colour photograph of three women massaging one another" loading="lazy"></a></div></div>
+    </article>
+    <article class="work">
+      <div class="text">
+        <span class="no">07</span>
+        <h3>In Absentia<span class="yr">, 2026</span></h3>
+        <p class="who">Priyanka Singh Maharjan <span>b. 1992, Lalitpur</span></p>
+        <p class="medium">Pen, ink and embroidery on archival paper; embroidery on cotton with transferred images</p>
+        <dl class="roots"><p class="roots-h">Rooted in</p><div><dt>Place</dt><dd>Lalitpur and Hong Kong</dd></div><div><dt>History</dt><dd>Her father worked in Hong Kong from 1993 to 2010</dd></div><div><dt>Tradition</dt><dd>Embroidery made with the women of her family and community</dd></div></dl>
+        <p class="body">Her father reached the family as letters, cassette tapes, money and photographs posed to reassure. Maharjan redraws his passport photo and stitches lines from his letters into the images.</p>
+        <p class="try"><b>Try this</b>Your family album is research material. Which photo in your home was taken to reassure someone far away?</p>
+        <p class="deep"><span>Deep dive</span><a href="https://preyanka.wordpress.com/" target="_blank" rel="noopener">Priyanka Singh Maharjan</a><a href="https://angkor-photo.com/apf-programme/the-passage-of-time-and-what-remains/" target="_blank" rel="noopener">The passage of time and what remains, Angkor Photo Festival</a></p>
+      </div>
+      <div class="media"><a class="m" href="ilham/6579.jpg"><img src="ilham/6579.jpg" alt="A drawn passport-style portrait beside embroidery hoops" loading="lazy"></a><div class="rest"><figure class="m v"><video controls playsinline preload="none" poster="ilham/video/6566.jpg"><source src="ilham/video/6566.mp4" type="video/mp4"></video><figcaption>Video · the embroidered hoops</figcaption></figure><a class="m" href="ilham/6578.jpg"><img src="ilham/6578.jpg" alt="Embroidery hoops and a framed drawing hanging off the wall" loading="lazy"></a></div></div>
+    </article>
+    <article class="work">
+      <div class="text">
+        <span class="no">08</span>
+        <h3>Reminiscence, Homescape, Fragments of home<span class="yr">, 2020 to 2023</span></h3>
+        <p class="who">Nawina Sunuwar <span>b. 1992, Bhaktapur</span></p>
+        <p class="medium">Relief prints</p>
+        <dl class="roots"><p class="roots-h">Rooted in</p><div><dt>Place</dt><dd>Her ancestral village in Okhaldhunga</dd></div><div><dt>History</dt><dd>Elders who went to Malaya with the Gurkha regiments; fields left without hands</dd></div><div><dt>Material</dt><dd>Woodblocks carved line by line from her own photographs</dd></div></dl>
+        <p class="body">These look like black and white photographs, but every line is cut by hand into wood, copied from photos taken on her returns home. Empty fields and ageing houses show what migration leaves behind.</p>
+        <p class="try"><b>Try this</b>Look closely, then from far away. How does a slow way of making change the way we read a photographic image?</p>
+        
+      </div>
+      <div class="media"><a class="m" href="ilham/6568.jpg"><img src="ilham/6568.jpg" alt="A large black and white relief print of a stone house wall" loading="lazy"></a><div class="rest"><a class="m" href="ilham/6569.jpg"><img src="ilham/6569.jpg" alt="Framed relief prints of hanging corn and plants" loading="lazy"></a><a class="m" href="ilham/6570.jpg"><img src="ilham/6570.jpg" alt="A triptych and three small relief prints" loading="lazy"></a><a class="m" href="ilham/6571.jpg"><img src="ilham/6571.jpg" alt="Two framed relief prints, one of a figure in a field" loading="lazy"></a></div></div>
+    </article>
+    <article class="work">
+      <div class="text">
+        <span class="no">09</span>
+        <h3>Lungi, Disobedience of Gurkha Daughters, Such Wonderful Soldiers<span class="yr">, 2025 to 2026</span></h3>
+        <p class="who">Rodhi Ghar Collective <span>formed 2025, London</span></p>
+        <p class="medium">Acrylic on fabric, photo print, video</p>
+        <dl class="roots"><p class="roots-h">Rooted in</p><div><dt>Place</dt><dd>The Gurkha monument at Whitehall, London</dd></div><div><dt>History</dt><dd>A reply to far-right protests and the image of the &#x27;loyal&#x27; soldier</dd></div><div><dt>Tradition</dt><dd>The lungi, and the Rodhi Ghar: the Gurung and Magar house where young people gather</dd></div></dl>
+        <p class="body">Against a monument in stone and bronze, the collective paints on cloth that can be worn: &quot;They fight for us! Not for you.&quot; The photo print layers the London street with the performers&#x27; bodies.</p>
+        <p class="try"><b>Try this</b>Photographing a performance you stage yourself is a valid final project method, and text inside the frame can work too.</p>
+        
+      </div>
+      <div class="media"><a class="m" href="ilham/6520.jpg"><img src="ilham/6520.jpg" alt="A red cloth painted with the words They fight for us not for you, beside a large street photograph" loading="lazy"></a></div>
+    </article>
+    <article class="work">
+      <div class="text">
+        <span class="no">10</span>
+        <h3>At the Threshold: Studies of Nepali Communities<span class="yr">, 2026</span></h3>
+        <p class="who">Gan Chin Lee <span>b. 1977, Kuala Lumpur</span></p>
+        <p class="medium">Oil and acrylic on wood panels, oil on canvas, mixed media on paper</p>
+        <dl class="roots"><p class="roots-h">Rooted in</p><div><dt>Place</dt><dd>Kuala Lumpur and the Klang Valley</dd></div><div><dt>History</dt><dd>Since 2003 only Malaysians and Nepalis may work as security guards</dd></div><div><dt>Tradition</dt><dd>Menshen door gods and the dvarapala guardians of South Asian art</dd></div></dl>
+        <p class="body">Two uniformed guards are painted as door gods. Between them: drawings made from the workers&#x27; own photos, their handwritten notes in Nepali, and a Deepavali night in a Nepali restaurant.</p>
+        <p class="try"><b>Try this</b>Two fixed public figures and a scatter of small private pieces. You can build the same contrast in a photo sequence.</p>
+        <p class="deep"><span>Deep dive</span><a href="https://www.ganchinlee.com/" target="_blank" rel="noopener">Gan Chin Lee</a></p>
+      </div>
+      <div class="media"><a class="m" href="ilham/6562.jpg"><img src="ilham/6562.jpg" alt="Two painted security guards on wooden panels with small works on paper between them" loading="lazy"></a></div>
+    </article>
+    <article class="work">
+      <div class="text">
+        <span class="no">11</span>
+        <h3>Weight of Heartbeat<span class="yr">, 2026</span></h3>
+        <p class="who">Jagdish Moktan <span>b. 1996, Bhaktapur</span></p>
+        <p class="medium">Repurposed harnesses, pearl pins, terracotta, photo print, video</p>
+        <dl class="roots"><p class="roots-h">Rooted in</p><div><dt>Place</dt><dd>Asian Town, Doha</dd></div><div><dt>History</dt><dd>A skyline built and cleaned by South Asian workers hanging hundreds of metres up</dd></div><div><dt>Material</dt><dd>Used safety harnesses, some with their owners&#x27; names; pearl pins for Doha&#x27;s pearling past</dd></div></dl>
+        <p class="body">The harnesses came from a second-hand market for industrial goods. Hung in front of a photo print of the city, they hold the weight of each worker&#x27;s journey.</p>
+        <p class="try"><b>Try this</b>One real object next to your photographs can anchor the whole series. What object belongs with yours?</p>
+        <p class="deep"><span>Deep dive</span><a href="https://www.qagoma.qld.gov.au/exhibition/the-11th-asia-pacific-triennial-of-contemporary-art-apt11/jagdish-moktan" target="_blank" rel="noopener">Jagdish Moktan at APT11, QAGOMA</a></p>
+      </div>
+      <div class="media"><a class="m" href="ilham/6543.jpg"><img src="ilham/6543.jpg" alt="Hanging work harnesses in front of a long photographic print" loading="lazy"></a><div class="rest"><a class="m" href="ilham/6544.jpg"><img src="ilham/6544.jpg" alt="Close up of a red harness strap and metal hook" loading="lazy"></a></div></div>
+    </article>
+      <div class="more"><h3 class="more-h">More roots in the room</h3><div class="minis"><article class="mini"><h4>Rebati Mandal and Komal Purbe</h4><p class="t">Bidesiya Series; Remittance Series, 2026</p><div class="mm"><a class="m" href="ilham/6574.jpg"><img src="ilham/6574.jpg" alt="A wall of colourful Mithila paintings" loading="lazy"></a><a class="m" href="ilham/6575.jpg"><img src="ilham/6575.jpg" alt="Mithila paintings in red and yellow frames" loading="lazy"></a></div><p>Mithila painting from Janakpur, once made by women on the mud walls of their homes, now on lokta paper. Look for the FaceTime call between a window cleaner abroad and his wife at home.</p></article><article class="mini"><h4>Najar Man Lama</h4><p class="t">Thangka paintings and Ya Suo, 2005 to 2011</p><div class="mm"><a class="m" href="ilham/6535.jpg"><img src="ilham/6535.jpg" alt="Thangka paintings on a teal wall above a painted hibiscus floor" loading="lazy"></a><a class="m" href="ilham/6537.jpg"><img src="ilham/6537.jpg" alt="Painted ketapang seeds and wood offcuts on a white table" loading="lazy"></a></div><p>A Tamang thangka painter from Sindhupalchok who worked at a timber factory in Ipoh. He painted Buddhas on meranti offcuts and small creatures on ketapang seeds dropped by bats; his studio floor of hibiscus is recreated in the gallery.</p></article><article class="mini"><h4>Bhakta Bahadur Sarki</h4><p class="t">Pardesi Parkhai (Migrant Waiting), 2025 to 2026</p><p>Carved protective figures from the Karnali region of Jumla, made by Dalit carvers. His figures wait: those left behind and those about to leave. All his sons work abroad.</p></article><article class="mini"><h4>Nischal Khadka</h4><p class="t">Cemetery Song, 2025 to 2026</p><div class="mm"><a class="m" href="ilham/6497.jpg"><img src="ilham/6497.jpg" alt="A small screen and two pairs of headphones on a yellow-green wall" loading="lazy"></a></div><p>In 1916 a Gurkha prisoner of war, Jas Bahadur Rai, sang into a wax cylinder in a German camp at Wünsdorf. Khadka listens back to one of the earliest recordings of Nepali folk song, with new field recordings from the site.</p></article><article class="mini"><h4>Pooja Gurung and Bibhusan Basnet</h4><p class="t">DADYAA: The Woodpeckers of Rotha, 2018</p><div class="mm"><figure class="m v"><video controls playsinline preload="none" poster="ilham/video/6573.jpg"><source src="ilham/video/6573.mp4" type="video/mp4"></video><figcaption>Video · excerpt</figcaption></figure></div><p>A staged, painterly film about an old couple in an emptying Jumla village, with the dadyaa wooden effigies placed on rooftops and bridges.</p><p class="deep"><span>Deep dive</span><a href="https://fest.afi.com/festival/movies/dadyaa-the-woodpeckers-of-rotha-dadyaa/" target="_blank" rel="noopener">Film page, AFI Fest</a></p></article><article class="mini"><h4>Hoo Fan Chon</h4><p class="t">Soldier, Watchman, Static, Guard, 2026</p><p>How Malaysian security companies brand their Nepali guards, from the &#x27;martial race&#x27; of the Empire to today&#x27;s night shift, partly imagined with generative AI.</p><p class="deep"><span>Deep dive</span><a href="https://eyeballmassage.com/" target="_blank" rel="noopener">Hoo Fan Chon</a></p></article></div></div>
+    </div>
+  </section>
+
+  <section class="show l3" id="hsu">
+    <div class="band"><div class="band-in">
+      <p class="floor">Level 3 · 22 Nov 2026 to 28 Feb 2027</p>
+      <h2>Chia-Wei Hsu: Always Ambiguous with the Passage of Time</h2>
+      <p class="cur">Curated by Patrick Flores</p>
+      <p class="intro">Chia-Wei Hsu (b. 1983, Taichung) is an artist and filmmaker who asks how images are produced. Each video starts from a specific site and its buried stories: a colonial museum, an excavated church, a river battle, an opium museum, a spy's village. He rebuilds them with local performers, rituals and myths, then with drones, 3D scans, VR and live internet searches, so the old and the new share one frame.</p>
+      <div class="route"><p class="route-h">Where these works are rooted</p><ol><li>Taichung</li><li>Melaka</li><li>Singapore</li><li>Keelung</li><li>Phnom Penh</li><li>Tokyo</li><li>Chiang Rai</li></ol></div>
+      <p class="deep"><span>Deep dive</span><a href="https://www.mplus.org.hk/en/collection/makers/hsu-chia-wei" target="_blank" rel="noopener">Chia-Wei Hsu in the M+ collection</a><a href="https://ilhamgallery.com/exhibitions/chiaweihsu/" target="_blank" rel="noopener">ILHAM exhibition page</a></p>
+    </div></div>
+    <div class="inner">
+      <p class="lens"><b>Photography lens</b>Hsu often shows how the picture was made: the crew, the scan, the search window, the studio. Watch for moments where the camera, the drone or the algorithm becomes a character beside the bomoh, the puppeteer or the musician.</p>
+      
+    <article class="work">
+      <div class="text">
+        <span class="no">01</span>
+        <h3>Black and White: Malayan Tapir<span class="yr">, 2018</span></h3>
+        
+        <p class="medium">Single-channel video, 6 min 55 sec</p>
+        <dl class="roots"><p class="roots-h">Rooted in</p><div><dt>Place</dt><dd>Singapore and Melaka</dd></div><div><dt>History</dt><dd>Raffles and Farquhar, rival colonial officials, raced to name the region&#x27;s plants and animals</dd></div><div><dt>Tradition</dt><dd>A Chinese painter&#x27;s natural history drawings, and the local legend of the tapir</dd></div></dl>
+        <p class="body">The tapir entered European science through a commissioned drawing. Hsu jumps between museum, zoo, scientific illustration and search-engine windows to ask how we learned to see animals through images.</p>
+        
+        
+      </div>
+      <div class="media"><a class="m" href="ilham/6596.jpg"><img src="ilham/6596.jpg" alt="Vertical screen showing scientific illustrations and a painted tapir" loading="lazy"></a><div class="rest"><a class="m" href="ilham/6458.jpg"><img src="ilham/6458.jpg" alt="Vertical screen with a rafflesia flower illustration and museum objects" loading="lazy"></a></div></div>
+    </article>
+    <article class="work">
+      <div class="text">
+        <span class="no">02</span>
+        <h3>Stones and Elephants<span class="yr">, 2019</span></h3>
+        
+        <p class="medium">Two-channel video installation, 13 min</p>
+        <dl class="roots"><p class="roots-h">Rooted in</p><div><dt>Place</dt><dd>The Melaka Museum of History and Ethnography, once Farquhar&#x27;s office</dd></div><div><dt>History</dt><dd>The Hikayat Abdullah (1849): the British destroying Melaka Fort, and an elephant round-up</dd></div><div><dt>Tradition</dt><dd>A bomoh reads the story in Malay and prays for the filming</dd></div></dl>
+        <p class="body">A drone circles a transmission tower while the bomoh performs. During the exhibition the second screen searches the internet live, so its images change every day.</p>
+        <p class="try"><b>Try this</b>What in your project could change each time it is shown? A photograph does not have to be fixed.</p>
+        
+      </div>
+      <div class="media"><figure class="m v"><video controls playsinline preload="none" poster="ilham/video/6454.jpg"><source src="ilham/video/6454.mp4" type="video/mp4"></video><figcaption>Video · live search on the second screen</figcaption></figure><div class="rest"><a class="m" href="ilham/6597.jpg"><img src="ilham/6597.jpg" alt="Two screens showing drone footage and live web search results" loading="lazy"></a></div></div>
+    </article>
+    <article class="work">
+      <div class="text">
+        <span class="no">03</span>
+        <h3>A Performance in the Church<span class="yr">, 2021</span></h3>
+        
+        <p class="medium">Three-channel video installation</p>
+        <dl class="roots"><p class="roots-h">Rooted in</p><div><dt>Place</dt><dd>The excavated Church of Todos los Santos, Keelung, Taiwan</dd></div><div><dt>History</dt><dd>The Spanish presence in Taiwan, 1626 to 1642</dd></div><div><dt>Material</dt><dd>Instruments rebuilt from finds: a 3D-printed bone flute, drums of slag and antler</dd></div></dl>
+        <p class="body">A composer plays the archaeological site. Another channel shows the excavation as an animated 3D scan.</p>
+        
+        
+      </div>
+      <div class="media"><figure class="m v"><video controls playsinline preload="none" poster="ilham/video/6468.jpg"><source src="ilham/video/6468.mp4" type="video/mp4"></video><figcaption>Video · the concert at the dig site</figcaption></figure><div class="rest"><figure class="m v"><video controls playsinline preload="none" poster="ilham/video/6466.jpg"><source src="ilham/video/6466.mp4" type="video/mp4"></video><figcaption>Video · excavation footage</figcaption></figure><a class="m" href="ilham/6475.jpg"><img src="ilham/6475.jpg" alt="Screen showing a 3D scan of an excavation site" loading="lazy"></a></div></div>
+    </article>
+    <article class="work">
+      <div class="text">
+        <span class="no">04</span>
+        <h3>Samurai and Deer<span class="yr">, 2019</span></h3>
+        
+        <p class="medium">Two-channel video installation, 8 min 50 sec</p>
+        <dl class="roots"><p class="roots-h">Rooted in</p><div><dt>Place</dt><dd>Taiwan, Phnom Penh and Tokyo</dd></div><div><dt>History</dt><dd>The 17th-century Dutch deer-skin trade and the Mekong naval wars of 1643 to 1644</dd></div><div><dt>Tradition</dt><dd>A Tokyo workshop still making samurai armour</dd></div></dl>
+        <p class="body">One commodity links three places. Hsu follows it with zoo keepers&#x27; stories, drone footage over the Mekong battle site and cargo ships of today.</p>
+        
+        
+      </div>
+      <div class="media"><a class="m" href="ilham/6476.jpg"><img src="ilham/6476.jpg" alt="Aerial projection of a river landscape" loading="lazy"></a></div>
+    </article>
+    <article class="work">
+      <div class="text">
+        <span class="no">05</span>
+        <h3>The Actor from Golden Triangle<span class="yr">, 2023</span></h3>
+        
+        <p class="medium">Three-channel video (also a VR work), 9 min 53 sec</p>
+        <dl class="roots"><p class="roots-h">Rooted in</p><div><dt>Place</dt><dd>Chiang Rai and the Mekong, where Thailand, Laos and Myanmar meet</dd></div><div><dt>History</dt><dd>The opium trade, and new poppy fields during COVID-19</dd></div><div><dt>Tradition</dt><dd>Lanna drumming on a Mekong boat, and the Toh of the Himavanta forest</dd></div></dl>
+        <p class="body">A Thai actor in a motion-capture suit becomes characters from his films and a casino owner. The opium museum his family runs was 3D-scanned into the virtual world.</p>
+        
+        
+      </div>
+      <div class="media"><figure class="m v"><video controls playsinline preload="none" poster="ilham/video/6483.jpg"><source src="ilham/video/6483.mp4" type="video/mp4"></video><figcaption>Video · three channels</figcaption></figure><div class="rest"><figure class="m v"><video controls playsinline preload="none" poster="ilham/video/6486.jpg"><source src="ilham/video/6486.mp4" type="video/mp4"></video><figcaption>Video · the avatar in motion</figcaption></figure><a class="m" href="ilham/6484.jpg"><img src="ilham/6484.jpg" alt="Three screens showing an avatar in a virtual hall" loading="lazy"></a></div></div>
+    </article>
+    <article class="work nomedia">
+      <div class="text">
+        <span class="no">06</span>
+        <h3>Huai Mo Village and Ruins of the Intelligence Bureau<span class="yr">, 2012 and 2015</span></h3>
+        
+        <p class="medium">Single-channel videos</p>
+        <dl class="roots"><p class="roots-h">Rooted in</p><div><dt>Place</dt><dd>Huai Mo, a Thai border village in Chiang Rai</dd></div><div><dt>History</dt><dd>Cold War intelligence work, then the drug trade that orphaned the village&#x27;s children</dd></div><div><dt>Tradition</dt><dd>Thai puppet theatre and the Hanuman myth of the exiled prince</dd></div></dl>
+        <p class="body">Hsu hands the camera, lights and sound gear to the orphaned children, who film a priest who was an informer for 39 years. In the second film, former agents in black masks watch a puppet show on the ruins of their bureau. The artist stays in the background.</p>
+        <p class="try"><b>Try this</b>Who operates the camera is a decision. What would happen if your subjects photographed part of your series?</p>
+        
+      </div>
+      
+    </article>
+      
+    </div>
+  </section>
+<section class="further gut" id="families">
+  <div class="further-in">
+    <p class="kicker">Look further, online · FOMU Fotomuseum Antwerp, Belgium · 20 Mar 2026 to 23 May 2027</p>
+    <h2>Families</h2>
+    <p class="intro2">I haven't seen this one in person, but it speaks to the same roots. FOMU pulls more than 200 photographs from its collection to ask who we count as family and how photographs write a family's history. Old studio portraits and anonymous albums hang next to contemporary artists who question the neat family portrait: exile, chosen family, motherhood, the people missing from the frame.</p>
+    <dl class="roots"><p class="roots-h">Names to look up</p>
+      <div><dt>Albums</dt><dd>Mike Disfarmer, Julia Margaret Cameron, and many anonymous family photographers</dd></div>
+      <div><dt>Rewriting</dt><dd>Sunil Gupta (<i>Exiles</i>, Delhi, 1987), Bertien van Manen (<i>A Hundred Summers, a Hundred Winters</i>), Lebohang Kganye, Diana Markosian, Carmen Winant, Seiichi Furuya</dd></div>
+      <div><dt>Found and made</dt><dd>Omar Victor Diop and Lee Shulman (The Anonymous Project), and Mayara Ferrão, whose wedding album is generated with AI</dd></div>
+    </dl>
+    <p class="try"><b>Try this</b>Put one photo from your own family album next to one from Zakaria Zainal's Gurkha archive or Priyanka Singh Maharjan's hoops. What does a family photo hide as well as show? And talk about Mayara Ferrão in class: an AI album of a wedding that never happened. Remember that in this course AI images are only accepted in a declared Beyond the Lens journal.</p>
+    <p class="deep"><span>Deep dive</span><a href="https://fomu.be/en/exhibitions/families" target="_blank" rel="noopener">Families at FOMU</a><a href="https://fomu.be/en/watch-read/kaiserpanorama" target="_blank" rel="noopener">The 1905 Kaiserpanorama in the show</a></p>
+  </div>
+</section>
+<section class="close gut">
+  <h2>Take it back to your final project</h2>
+  <ol>
+    <li><b>Name your roots.</b> Write one line each for the place, the history and the tradition or material your project grows from, like the "Rooted in" boxes above.</li>
+    <li><b>Choose a material that belongs.</b> Batik from Malaya, a woodblock, a phone camera, a harness, a wax cylinder: each artist picked a material from the story itself. What belongs to yours?</li>
+    <li><b>Ask who holds the camera.</b> Chitrakar for the court, Nagendra Gurung for himself, the children in Huai Mo Village. Who is behind your camera, and who is not?</li>
+    <li><b>Look at the hang.</b> Grids, bands, clusters, single large prints, objects beside images. Sketch one layout you could borrow for your Week 12 showcase, and add any artist here to your 3 photographers via <a href="https://binyoun.github.io/contact-sheet/" target="_blank" rel="noopener">Contact Sheet</a>.</li>
+  </ol>
+  <p class="foot">Installation photos and short video clips by Bin Youn, 20 Dec 2026, shared for teaching. The clips keep the gallery sound: turn it on to hear the works. All works are by the artists named, courtesy of the artists and <a href="https://ilhamgallery.com/" target="_blank" rel="noopener">ILHAM Gallery</a>. Notes are summarised from the wall texts. If you are in Kuala Lumpur, go and see them.</p>
+</section>
+<dialog id="lb"><button type="button" onclick="this.parentNode.close()">Close</button><img alt=""></dialog>
+<footer class="site-foot">
+  <div class="school">School of Communication &amp; Design</div>
+  <div class="university">RMIT University Vietnam</div>
+  <div class="copyright">© 2026 Bin Youn · <a href="https://binyoun.com" target="_blank" rel="noopener">binyoun.com</a> · <a href="mailto:bin.youn@rmit.edu.vn">bin.youn@rmit.edu.vn</a></div>
+  <p class="disclaimer">An independent teaching resource made by Bin Youn for Creative Photography students. This is not an official RMIT University website. Canvas and the course guide are the official record: if anything here differs, Canvas is correct.</p>
+</footer>
+<script>
+const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+document.querySelectorAll('a.m').forEach(a => a.addEventListener('click', ev => {
+  ev.preventDefault(); const i = a.querySelector('img'); lbImg.src = a.href; lbImg.alt = i.alt; lb.showModal();
+}));
+lb.addEventListener('click', ev => { if (ev.target === lb) lb.close(); });
+</script>
+</body>
+</html>
